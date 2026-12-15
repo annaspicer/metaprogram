@@ -58,3 +58,10 @@ button.panel:is(:active,:hover,:focus-visible):not(:disabled){border-color:#a579
 .explain p{font-size:.95rem}
 @media(max-width:420px){.gLevels>div{grid-template-columns:88px 1fr 54px;gap:5px}.gLevels{font-size:.79rem}.gauss{padding:10px}}
 @media print{.gauss,.evidence,.interval{break-inside:avoid}.interval{margin-bottom:9px}.result{break-inside:auto}}
+.aiBox .notice{font-size:.91rem;line-height:1.45;margin:0}
+.aiBox label.row{flex-wrap:nowrap;align-items:flex-start;line-height:1.45}
+.aiBox input{flex-shrink:0;margin:1px 3px 0 0}
+.aiBox #aiInfo{margin:0;color:var(--accent);font-weight:600}
+.aiBox #aiPreview{background:var(--bg);border-radius:8px;max-height:30dvh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;font: .8rem/1.5 monospace;user-select:text}
+.aiBox{grid-template-columns:minmax(0,1fr)}
+.aiBox #aiDownload{font-size:.93rem;overflow-wrap:anywhere}

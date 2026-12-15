@@ -1,6 +1,6 @@
 const scopeKey='mp3-'+self.registration.scope+'-'
-const cacheName=scopeKey+'3.1'
-const files=['./','app.js','bank.js','engine.js','gauss.js','report.js','model.js','catalog.js','data.js','logo.svg','style.css','manifest.webmanifest','vista.svg','apple.png','icon192.png','icon512.png','mask512.png']
+const cacheName=scopeKey+'3.1.2'
+const files=['./','app.js','bank.js','engine.js','gauss.js','report.js','ai.js','model.js','catalog.js','data.js','logo.svg','style.css','manifest.webmanifest','manifest-sr.webmanifest','vista.svg','apple.png','icon192.png','icon512.png','mask512.png']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
  await cache.addAll(files.map(f=>new Request(f,{cache:'reload',redirect:'error'})))
