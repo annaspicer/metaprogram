@@ -1,25 +1,25 @@
 {
- "name": "Metaprofil",
- "short_name": "Metaprofil",
- "description": "NLP metaprogrami po osobi i kontekstu",
- "lang": "hr",
- "start_url": "./",
- "scope": "./",
- "display": "standalone",
- "background_color": "#F3F5F8",
- "theme_color": "#0E1A2B",
- "icons": [
-  {
-   "src": "icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "any maskable"
-  },
-  {
-   "src": "icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any maskable"
-  }
- ]
+  "name": "Metaprofil 2.1.1",
+  "short_name": "Metaprofil",
+  "description": "Bayesian–Fuzzy · HR / SR",
+  "lang": "hr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f2",
+  "theme_color": "#102d34",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
