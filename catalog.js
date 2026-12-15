@@ -110,7 +110,7 @@ const MPBank={
     "name": "Veličina informacije",
     "en": "Scale",
     "opis": "Krećeš li od cijele slike ili od pojedinosti.",
-    "q": "Kad počinješ nešto novo, što želiš znati prvo: cjelinu ili pojedinosti?",
+    "q": "Dobivaš nacrt za uređenje prostora. Odakle počinješ čitati nacrt?",
     "poles": [
      {
       "name": "Opće",
@@ -141,7 +141,7 @@ const MPBank={
     "name": "Usporedba",
     "en": "Relationship Comparison",
     "opis": "Primjećuješ li prvo što je isto ili što je drukčije.",
-    "q": "Kakav je odnos između onoga što radiš danas i onoga što si radio prije godinu dana?",
+    "q": "Slušaš dvije obrade iste pjesme. Kako bi ih opisao prijatelju?",
     "poles": [
      {
       "name": "Sličnost",
@@ -660,7 +660,7 @@ const MPBank={
     "name": "Kanal uvjerenosti",
     "en": "Convincer Representation",
     "opis": "Kroz koji kanal mora doći dokaz da bi nešto prihvatio kao dobro.",
-    "q": "Po čemu znaš da je netko dobar u svom poslu?",
+    "q": "Na raspolaganju su ti dva prototipa. Po čemu zaključuješ koji bi ti odgovarao?",
     "poles": [
      {
       "name": "Izgleda dobro",
@@ -822,7 +822,7 @@ const MPBank={
     "name": "Izvor autoriteta",
     "en": "Authority Source",
     "opis": "Tko odlučuje je li nešto dobro: ti ili netko izvana.",
-    "q": "Kako znaš da je posao dobro obavljen?",
+    "q": "Završavaš pripremu prezentacije. Na temelju čega prestaješ s doradama?",
     "poles": [
      {
       "name": "Unutarnji",
@@ -853,7 +853,7 @@ const MPBank={
     "name": "Pažnja",
     "en": "Attention",
     "opis": "Pratiš li u razgovoru sebe ili sugovornika.",
-    "q": "Pratiš li u razgovoru više vlastiti doživljaj ili reakcije druge osobe?",
+    "q": "Nakon napetog razgovora vraćaš se mislima na jedan detalj. Koji je to detalj?",
     "poles": [
      {
       "name": "Na sebe",
@@ -946,7 +946,7 @@ const MPBank={
     "name": "Pokretanje",
     "en": "Somatic Response",
     "opis": "Koliko brzo prelaziš s razmišljanja na djelovanje.",
-    "q": "Kad dođeš u novu situaciju, kreneš li odmah ili prvo proučiš što se događa?",
+    "q": "Ekipa je ostala bez prostora za probu. Kako provodiš prvih deset minuta nakon te vijesti?",
     "poles": [
      {
       "name": "Aktivno",
@@ -1032,7 +1032,7 @@ const MPBank={
     "name": "Motiv u grupi",
     "en": "Dominance",
     "opis": "Što tražiš u radu s ljudima: utjecaj, odnos ili rezultat.",
-    "q": "Što ti je u radu s ljudima najvažnije: utjecaj, odnosi ili rezultat?",
+    "q": "Pridružuješ se volonterskoj akciji. Što bi te potaknulo da dođeš i sljedeći put?",
     "poles": [
      {
       "name": "Moć",
@@ -1077,7 +1077,7 @@ const MPBank={
     "name": "Stil rada",
     "en": "Work Style",
     "opis": "U kakvom rasporedu s drugima najbolje radiš.",
-    "q": "Sjeti se razdoblja kad ti je posao najbolje išao. Je li to bilo nasamo, uz druge ili u timu?",
+    "q": "Treba složiti izložbu u jednom danu. Kako bi organizirao rad s ostalima?",
     "poles": [
      {
       "name": "Samostalno",
@@ -1225,7 +1225,7 @@ const MPBank={
     "name": "Dokaz uvjerenosti",
     "en": "Convincer Demonstration",
     "opis": "Koliko puta ili koliko dugo nešto mora trajati da bi povjerovao.",
-    "q": "Koliko puta netko mora pokazati da je dobar da bi ti to prihvatio?",
+    "q": "Nova aplikacija obećava točne prognoze. Kada bi joj počeo vjerovati?",
     "poles": [
      {
       "name": "Automatski",
@@ -1280,7 +1280,7 @@ const MPBank={
     "name": "Smjer motivacije",
     "en": "Motivation Direction",
     "opis": "Pokreće li te cilj ili problem koji želiš izbjeći.",
-    "q": "Zašto ti je to važno? (pitaj do tri puta, svaki put za prethodni odgovor)",
+    "q": "Prisjeti se odluke koju si dugo odgađao. Što je na kraju prevagnulo?",
     "poles": [
      {
       "name": "Prema",
@@ -1311,7 +1311,7 @@ const MPBank={
     "name": "Operativni stil",
     "en": "Operational Style",
     "opis": "Tražiš li mogućnosti ili provjeren postupak.",
-    "q": "Zašto si odabrao svoj sadašnji posao?",
+    "q": "Selidba je za deset dana. Kako biraš način pakiranja stvari?",
     "poles": [
      {
       "name": "Opcije",
@@ -1342,7 +1342,7 @@ const MPBank={
     "name": "Prilagodba",
     "en": "Adaptation",
     "opis": "Živiš li po planu ili u hodu.",
-    "q": "Živiš li više po planu ili više spontano?",
+    "q": "Oslobodila su ti se tri sata usred dana. Kako ih raspoređuješ?",
     "poles": [
      {
       "name": "Plan",
@@ -1438,7 +1438,7 @@ const MPBank={
     "name": "Primarni interes",
     "en": "Preference",
     "opis": "Na što ti pažnja prvo ide: ljude, mjesto, stvari, aktivnost, vrijeme, informacije ili sustave.",
-    "q": "Kako izgleda tvoj idealan odmor? Što ti je u njemu najvažnije?",
+    "q": "Na sajmu provodiš samo pola sata. Što bi poslije prepričao drugima?",
     "poles": [
      {
       "name": "Ljudi",
@@ -1448,7 +1448,7 @@ const MPBank={
      },
      {
       "name": "Mjesto",
-      "st": "Najvažnije mi je gdje sam.",
+      "st": "Posebno mi je važno na kojem se mjestu nalazim.",
       "mk": "gdje, lokacija, prostor",
       "inf": "Opiši mjesto i okruženje."
      },
@@ -1706,7 +1706,7 @@ const MPBank={
     "name": "Upravljanje",
     "en": "Management",
     "opis": "Kako dovodiš važan posao do kraja: vlastitim rukama, preko drugih ili zajedno.",
-    "q": "Kad treba obaviti nešto važno, što ti je prvi poriv?",
+    "q": "Jedan dio zajedničke narudžbe kasni. Kako raspoređuješ obveze dok čekaš?",
     "poles": [
      {
       "name": "Vlastitim rukama",
@@ -1898,7 +1898,7 @@ const MPBank={
     "name": "Odnos prema uputama",
     "en": "Self-Instruction",
     "opis": "Kako reagiraš kad ti netko kaže što da radiš.",
-    "q": "Kako reagiraš kad ti netko kaže što da radiš?",
+    "q": "Dobivaš precizne upute za posao koji već poznaješ. Kako postupaš?",
     "poles": [
      {
       "name": "Popustljivo",
@@ -2174,7 +2174,7 @@ const MPBank={
     "name": "Vremenska zona",
     "en": "Time Zones",
     "opis": "Gdje ti je pažnja: u prošlosti, sadašnjosti ili budućnosti.",
-    "q": "Gdje ti je pažnja najčešće: u prošlosti, sadašnjosti ili budućnosti?",
+    "q": "Nudi ti se jednogodišnja suradnja. Na što se oslanjaš dok razmatraš ponudu?",
     "poles": [
      {
       "name": "Prošlost",
@@ -2229,7 +2229,7 @@ const MPBank={
     "name": "Doživljaj vremena",
     "en": "Time Experience",
     "opis": "Uranjaš li u trenutak ili vrijeme vidiš kao crtu pred sobom.",
-    "q": "Kako stojiš s točnošću i rokovima?",
+    "q": "Kako pratiš koliko ti vremena ostaje dok radiš nešto što te potpuno zaokuplja?",
     "poles": [
      {
       "name": "U vremenu",
@@ -2305,7 +2305,7 @@ const MPBank={
     "name": "Vrijednosti (kriteriji)",
     "en": "Values",
     "opis": "Riječi kojima osoba sama opisuje što joj je važno. Ne prevode se i ne zamjenjuju sinonimima.",
-    "q": "Što ti je važno u ovom kontekstu? Što mora biti prisutno?",
+    "q": "Koji uvjet mora biti ispunjen da bi nakon donesene odluke bio miran?",
     "poles": [],
     "type": "open",
     "sens": false
@@ -2493,7 +2493,7 @@ const MPBank={
     "name": "Veličina informacije",
     "en": "Scale",
     "opis": "Krećeš li od cele slike ili od pojedinosti.",
-    "q": "Kad počinješ nešto novo, šta želiš da znaš prvo: celinu ili pojedinosti?",
+    "q": "Dobijaš nacrt za uređenje prostora. Odakle počinješ da čitaš nacrt?",
     "poles": [
      {
       "name": "Opšte",
@@ -2524,7 +2524,7 @@ const MPBank={
     "name": "Poređenje",
     "en": "Relationship Comparison",
     "opis": "Primećuješ li prvo šta je isto ili šta je drugačije.",
-    "q": "Kakav je odnos između onoga što radiš danas i onoga što si radio pre godinu dana?",
+    "q": "Slušaš dve obrade iste pesme. Kako bi ih opisao prijatelju?",
     "poles": [
      {
       "name": "Sličnost",
@@ -3043,7 +3043,7 @@ const MPBank={
     "name": "Kanal uverenosti",
     "en": "Convincer Representation",
     "opis": "Kojim putem mora da stigne dokaz da bi nešto prihvatio kao dobro.",
-    "q": "Po čemu znaš da je neko dobar u svom poslu?",
+    "q": "Na raspolaganju su ti dva prototipa. Po čemu zaključuješ koji bi ti odgovarao?",
     "poles": [
      {
       "name": "Izgleda dobro",
@@ -3205,7 +3205,7 @@ const MPBank={
     "name": "Izvor autoriteta",
     "en": "Authority Source",
     "opis": "Ko odlučuje da li je nešto dobro: ti ili neko spolja.",
-    "q": "Kako znaš da je posao dobro obavljen?",
+    "q": "Privodiš kraju pripremu prezentacije. Na osnovu čega prestaješ sa doradama?",
     "poles": [
      {
       "name": "Unutrašnji",
@@ -3236,7 +3236,7 @@ const MPBank={
     "name": "Pažnja",
     "en": "Attention",
     "opis": "Pratiš li u razgovoru sebe ili sagovornika.",
-    "q": "Pratiš li u razgovoru više sopstveni doživljaj ili reakcije druge osobe?",
+    "q": "Nakon napetog razgovora vraćaš se mislima na jedan detalj. Koji je to detalj?",
     "poles": [
      {
       "name": "Na sebe",
@@ -3329,7 +3329,7 @@ const MPBank={
     "name": "Pokretanje",
     "en": "Somatic Response",
     "opis": "Koliko brzo prelaziš s razmišljanja na delovanje.",
-    "q": "Kad dođeš u novu situaciju, kreneš li odmah ili prvo proučiš šta se događa?",
+    "q": "Ekipa je ostala bez prostora za probu. Kako provodiš prvih deset minuta posle te vesti?",
     "poles": [
      {
       "name": "Aktivno",
@@ -3415,7 +3415,7 @@ const MPBank={
     "name": "Motiv u grupi",
     "en": "Dominance",
     "opis": "Šta tražiš u radu sa ljudima: uticaj, odnos ili rezultat.",
-    "q": "Šta ti je u radu sa ljudima najvažnije: uticaj, odnosi ili rezultat?",
+    "q": "Priključuješ se volonterskoj akciji. Šta bi te podstaklo da dođeš i sledeći put?",
     "poles": [
      {
       "name": "Moć",
@@ -3460,7 +3460,7 @@ const MPBank={
     "name": "Stil rada",
     "en": "Work Style",
     "opis": "U kakvom rasporedu s drugima najbolje radiš.",
-    "q": "Seti se perioda kad ti je posao najbolje išao. Da li je to bilo nasamo, uz druge ili u timu?",
+    "q": "Treba pripremiti izložbu za jedan dan. Kako bi organizovao rad sa ostalima?",
     "poles": [
      {
       "name": "Samostalno",
@@ -3608,7 +3608,7 @@ const MPBank={
     "name": "Dokaz uverenosti",
     "en": "Convincer Demonstration",
     "opis": "Koliko puta ili koliko dugo nešto mora trajati da bi poverovao.",
-    "q": "Koliko puta neko mora da pokaže da je dobar da bi ti to prihvatio?",
+    "q": "Nova aplikacija obećava tačne prognoze. Kada bi počeo da joj veruješ?",
     "poles": [
      {
       "name": "Automatski",
@@ -3663,7 +3663,7 @@ const MPBank={
     "name": "Smer motivacije",
     "en": "Motivation Direction",
     "opis": "Pokreće li te cilj ili problem koji želiš izbeći.",
-    "q": "Zašto ti je to važno? (pitaj do tri puta, svaki put za prethodni odgovor)",
+    "q": "Seti se odluke koju si dugo odlagao. Šta je na kraju prevagnulo?",
     "poles": [
      {
       "name": "Prema",
@@ -3694,7 +3694,7 @@ const MPBank={
     "name": "Operativni stil",
     "en": "Operational Style",
     "opis": "Tražiš li mogućnosti ili proveren postupak.",
-    "q": "Zašto si izabrao svoj sadašnji posao?",
+    "q": "Selidba je za deset dana. Kako biraš način pakovanja stvari?",
     "poles": [
      {
       "name": "Opcije",
@@ -3725,7 +3725,7 @@ const MPBank={
     "name": "Prilagođavanje",
     "en": "Adaptation",
     "opis": "Živiš li po planu ili u hodu.",
-    "q": "Živiš li više po planu ili više spontano?",
+    "q": "Oslobodila su ti se tri sata usred dana. Kako ih raspoređuješ?",
     "poles": [
      {
       "name": "Plan",
@@ -3821,7 +3821,7 @@ const MPBank={
     "name": "Primarni interes",
     "en": "Preference",
     "opis": "Na šta ti pažnja prvo ide: ljude, mesto, stvari, aktivnost, vreme, informacije ili sisteme.",
-    "q": "Kako izgleda tvoj idealan odmor? Šta ti je u njemu najvažnije?",
+    "q": "Na sajmu provodiš samo pola sata. Šta bi posle prepričao drugima?",
     "poles": [
      {
       "name": "Ljudi",
@@ -3831,7 +3831,7 @@ const MPBank={
      },
      {
       "name": "Mesto",
-      "st": "Najvažnije mi je gde sam.",
+      "st": "Posebno mi je važno na kom se mestu nalazim.",
       "mk": "gde, lokacija, prostor",
       "inf": "Opiši mesto i okruženje."
      },
@@ -4089,7 +4089,7 @@ const MPBank={
     "name": "Upravljanje",
     "en": "Management",
     "opis": "Kako dovodiš važan posao do kraja: sopstvenim rukama, preko drugih ili zajedno.",
-    "q": "Kad treba obaviti nešto važno, šta ti je prvi poriv?",
+    "q": "Jedan deo zajedničke porudžbine kasni. Kako raspoređuješ obaveze dok čekaš?",
     "poles": [
      {
       "name": "Sopstvenim rukama",
@@ -4281,7 +4281,7 @@ const MPBank={
     "name": "Odnos prema uputstvima",
     "en": "Self-Instruction",
     "opis": "Kako reaguješ kad ti neko kaže šta da radiš.",
-    "q": "Kako reaguješ kad ti neko kaže šta da radiš?",
+    "q": "Dobijaš precizna uputstva za posao koji već poznaješ. Kako postupaš?",
     "poles": [
      {
       "name": "Popustljivo",
@@ -4557,7 +4557,7 @@ const MPBank={
     "name": "Vremenska zona",
     "en": "Time Zones",
     "opis": "Gde ti je pažnja: u prošlosti, sadašnjosti ili budućnosti.",
-    "q": "Gde ti je pažnja najčešće: u prošlosti, sadašnjosti ili budućnosti?",
+    "q": "Nudi ti se jednogodišnja saradnja. Na šta se oslanjaš dok razmatraš ponudu?",
     "poles": [
      {
       "name": "Prošlost",
@@ -4612,7 +4612,7 @@ const MPBank={
     "name": "Doživljaj vremena",
     "en": "Time Experience",
     "opis": "Uranjaš li u trenutak ili vreme vidiš kao liniju pred sobom.",
-    "q": "Kako stojiš sa tačnošću i rokovima?",
+    "q": "Kako pratiš koliko ti vremena ostaje dok radiš nešto što te potpuno zaokuplja?",
     "poles": [
      {
       "name": "U vremenu",
@@ -4688,7 +4688,7 @@ const MPBank={
     "name": "Vrednosti (kriterijumi)",
     "en": "Values",
     "opis": "Reči kojima osoba sama opisuje šta joj je važno. Ne prevode se i ne zamenjuju sinonimima.",
-    "q": "Šta ti je važno u ovom kontekstu? Šta mora da bude prisutno?",
+    "q": "Koji uslov mora biti ispunjen da bi posle donete odluke bio miran?",
     "poles": [],
     "type": "open",
     "sens": false
