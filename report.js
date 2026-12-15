@@ -13,8 +13,8 @@ function modelControls(k){
  return '<details class="tuning"><summary>'+T('Postavke modela','Podešavanja modela')+' · 3.1</summary><div class="stack line">'+
  '<label>'+T('Širina Gaussovih funkcija','Širina Gausovih funkcija')+'<select id="gaussWidth">'+widthChoices+'</select></label>'+
  '<small>'+T('Širina mijenja preklapanje kategorija. Procjena intenziteta ostaje ista.','Širina menja preklapanje kategorija. Procena intenziteta ostaje ista.')+'</small>'+
- (self?'<label class="row"><input id="extend" type="checkbox">'+T('Više pitanja za nesigurne procjene','Više pitanja za nesigurne procene')+'</label><small>'+T('Najviše ','Najviše ')+({quick:60,standard:188,deep:448}[k])+T(' pitanja. Procjena može završiti ranije ako dodatna pitanja više ne daju korisne informacije.',' pitanja. Procena može da se završi ranije ako dodatna pitanja više ne daju korisne informacije.')+'</small>'+
- '<label class="row"><input id="learn" type="checkbox">'+T('Uključi prethodne procjene iste osobe','Uključi prethodne procene iste osobe')+'</label><small>'+T('Za svaku osobu koristi poseban nadimak. Model povezuje do četiri konteksta te u novom zapisu čuva izračunate početne parametre.','Za svaku osobu koristi poseban nadimak. Model povezuje do četiri konteksta i u novom zapisu čuva izračunate početne parametre.')+'</small>':'')+'</div></details>'
+ (self?checkOption('extend',T('Više pitanja za nesigurne procjene','Više pitanja za nesigurne procene'),T('Najviše ','Najviše ')+({quick:60,standard:188,deep:448}[k])+T(' pitanja. Procjena može završiti ranije ako dodatna pitanja više ne daju korisne informacije.',' pitanja. Procena može da se završi ranije ako dodatna pitanja više ne daju korisne informacije.'))+
+ checkOption('learn',T('Uključi prethodne procjene iste osobe','Uključi prethodne procene iste osobe'),T('Za svaku osobu koristi poseban nadimak. Model povezuje do četiri konteksta te u novom zapisu čuva izračunate početne parametre.','Za svaku osobu koristi poseban nadimak. Model povezuje do četiri konteksta i u novom zapisu čuva izračunate početne parametre.')):'')+'</div></details>'
 }
 function configure(r){
  r.model='3.1'

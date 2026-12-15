@@ -133,8 +133,8 @@ const aiDialog=(()=>{
   const rawLabel=counts?T('Uključi broj opažanja','Uključi broj zapažanja'):T('Uključi brojčane odgovore za kalibraciju','Uključi brojčane odgovore za kalibraciju')
   pop('Izvoz za AI','<div class="stack aiBox"><div><b>'+name(r.mode)+' · '+versionOf(r)+'</b><small>'+
    (choices?T('Uključeni su samo odabiri i brojčane ocjene.','Uključeni su samo izbori i brojčane ocene.'):T('Sažetak jednog testa s rezultatima i rasponima nesigurnosti.','Sažetak jednog testa sa rezultatima i rasponima nesigurnosti.'))+'</small></div>'+
-   wording+(choices||r.old?'':'<label class="row"><input type="checkbox" id="aiRaw">'+rawLabel+'</label>')+
-   (containsSensitive?'<label class="row"><input type="checkbox" id="aiSensitive">'+T('Uključi osjetljive teme 50–56','Uključi osetljive teme 50–56')+'</label>':'')+
+   wording+(choices||r.old?'':checkOption('aiRaw',rawLabel))+
+   (containsSensitive?checkOption('aiSensitive',T('Uključi osjetljive teme 50–56','Uključi osetljive teme 50–56')):'')+
    (personal?'<small>'+T('Za izvoz ponovno računamo rezultat bez ranijih mjerenja. Može se razlikovati od prikaza u aplikaciji.','Za izvoz ponovo računamo rezultat bez ranijih merenja. Može se razlikovati od prikaza u aplikaciji.')+'</small>':'')+
    '<div class="notice">'+T('Izostavljeni su ime, identifikatori osobe i testa, vrijeme, kontekst, bilješke, slobodni tekst i planovi. Kombinacija odgovora ipak može biti prepoznatljiva.','Izostavljeni su ime, identifikatori osobe i testa, vreme, kontekst, beleške, slobodan tekst i planovi. Kombinacija odgovora ipak može biti prepoznatljiva.')+'</div>'+
    '<small id="aiInfo" role="status"></small><details class="tuning"><summary>'+T('Pregled cijele datoteke','Pregled celog fajla')+'</summary><pre id="aiPreview" tabindex="0"></pre></details>'+

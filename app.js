@@ -46,6 +46,12 @@ const icons={
 const icon=(k,s=19)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="'+(k==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
 const btn=(a,t,c='soft',i='',extra='')=>'<button type="button" class="'+c+'" data-a="'+esc(a)+'" '+extra+'>'+(i?icon(i):'')+t+'</button>'
 const ib=(a,k,label)=>btn(a,'','ib',k,'title="'+label+'" aria-label="'+label+'"')
+function checkOption(id,title,description=''){
+ const hint=description?' aria-describedby="'+id+'-hint"':''
+ return '<label class="checkOption"><input type="checkbox" id="'+id+'" aria-labelledby="'+id+'-title"'+hint+'>'+
+  '<span id="'+id+'-title">'+esc(title)+'</span>'+
+  (description?'<small id="'+id+'-hint">'+esc(description)+'</small>':'')+'</label>'
+}
 const opt=(k,v,t)=>'<option value="'+esc(k)+'" '+(k===v?'selected':'')+'>'+esc(t)+'</option>'
 const tag=(i)=>'<span class="symbol '+i+'">'+icon(i,27)+'</span>'
 const head=(t,sub='',b='')=>'<div class="row spread title"><div><h1>'+t+'</h1>'+(sub?'<p>'+sub+'</p>':'')+'</div>'+b+'</div>'
@@ -108,7 +114,7 @@ function draw(){
  if(meta)meta.content=T('Samoprocjena, istraživanje metaprograma i praćenje promjena.','Samoprocena, istraživanje metaprograma i praćenje promena.')
  document.documentElement.classList.toggle('dark',db.dark)
  const nav={home:'Početna',history:'Moji profili',compare:T('Usporedba','Poređenje'),book:'Katalog'}
- $('#head').innerHTML='<div class="wrap bar">'+btn('home','<img width="39" height="39" src="logo.svg" alt="">Metaprofil <span>3.1.2</span>','brand')+'<nav>'+Object.entries(nav).map(([k,v])=>btn(k,v,'tab '+((page==='result'?'history':page)===k?'active':''),k)).join('')+'</nav><div class="row actions">'+btn('language',db.lang.toUpperCase()+icon('down',14),'lng','globe')+ib('theme',db.dark?'sun':'moon',T('Promijeni temu','Promeni temu'))+ib('settings','settings',T('Postavke','Podešavanja'))+'</div></div>'
+ $('#head').innerHTML='<div class="wrap bar">'+btn('home','<img width="39" height="39" src="logo.svg" alt="">Metaprofil <span>3.1.3</span>','brand')+'<nav>'+Object.entries(nav).map(([k,v])=>btn(k,v,'tab '+((page==='result'?'history':page)===k?'active':''),k)).join('')+'</nav><div class="row actions">'+btn('language',db.lang.toUpperCase()+icon('down',14),'lng','globe')+ib('theme',db.dark?'sun':'moon',T('Promijeni temu','Promeni temu'))+ib('settings','settings',T('Postavke','Podešavanja'))+'</div></div>'
  root.innerHTML=({home,history:profiles,book:catalog,compare:compareView,test:question,result:resultView})[page]()
  warn()
 }
@@ -124,7 +130,7 @@ function setup(k){
  const interview=k==='int',extra=k==='deep'||interview
  pop(name(k),'<div class="stack"><label>'+T('Vrsta procjene','Vrsta procene')+'<select id="mode">'+modes.map(m=>opt(m,k,name(m)+' · '+times[m]+' min')).join('')+'</select></label><label>'+T('Ime ili nadimak','Ime ili nadimak')+'<input maxlength="70" id="person" list="people" value="'+esc(db.runs[0]?.person||'')+'" placeholder="Ja"><datalist id="people">'+[...new Set(db.runs.map(r=>r.person))].map(s=>opt(s,'',s)).join('')+'</datalist></label><label>Kontekst<select id="ctx">'+contexts().map((c,i)=>opt(i,0,c)).join('')+'</select></label><input id="custom" maxlength="120" hidden placeholder="'+T('Opiši situaciju','Opiši situaciju')+'">'+
  (interview?'<label>'+T('Opseg','Obim')+'<select id="extent"><option value="short">'+T('Osnovni razgovor','Osnovni razgovor')+' · 12</option><option value="all">'+T('Cijeli katalog','Ceo katalog')+'</option>'+cat().filter(m=>m.n!==60&&!m.sens).map(m=>opt(m.n,0,m.name)).join('')+'</select></label>':'')+
- (extra?'<label class="row"><input type="checkbox" id="sens">'+T('Uključi i osjetljive teme 50–56','Uključi i osetljive teme 50–56')+'</label>':'')+
+ (extra?checkOption('sens',T('Uključi i osjetljive teme 50–56','Uključi i osetljive teme 50–56')):'')+
  modelControls(k)+'<small>'+(k==='nav'?T('Zadaci se odnose na različite situacije. Kontekst je oznaka zapisa.','Zadaci se odnose na različite situacije. Kontekst je oznaka zapisa.'):T('Dok odgovaraš, misli na odabranu situaciju. Svaki se odgovor automatski sprema.','Dok odgovaraš, misli na izabranu situaciju. Svaki odgovor se automatski čuva.'))+'</small>'+btn('start','Započni','primary','play')+'</div>')
 }
 function start(){
@@ -346,7 +352,7 @@ function compareView(){
 function settings(){
  let available=false
  try{available=!!(localStorage.getItem(MPData.key)||localStorage.getItem(MPData.oldKey))}catch{}
- pop(T('Postavke','Podešavanja'),'<div class="stack"><b>Metaprofil 3.1.2 · '+(location.protocol==='file:'?'HTML':window.reg?.active?T('Dostupno bez mreže','Dostupno bez mreže'):T('Web verzija','Veb verzija'))+'</b>'+
+ pop(T('Postavke','Podešavanja'),'<div class="stack"><b>Metaprofil 3.1.3 · '+(location.protocol==='file:'?'HTML':window.reg?.active?T('Dostupno bez mreže','Dostupno bez mreže'):T('Web verzija','Veb verzija'))+'</b>'+
  btn('install',T('Instaliraj aplikaciju','Instaliraj aplikaciju'),'primary','download')+(window.reg?btn('update',T('Provjeri nadogradnje','Proveri ažuriranja')):'')+
  '<div class="notice">'+T('Podaci su lokalni i dostupni svima koji koriste isti profil preglednika. Brisanje podataka stranice uklanja lokalne zapise. JSON kopija sadrži i osobne bilješke. Čuvaj je na sigurnom.','Podaci su lokalni i dostupni svima koji koriste isti profil pregledača. Brisanje podataka sajta uklanja lokalne zapise. JSON kopija sadrži i lične beleške. Čuvaj je na sigurnom.')+'</div>'+
  btn('aiLocal',T('Izvoz za AI iz lokalnog JSON-a','Izvoz za AI iz lokalnog JSON-a'),'soft','lock')+
