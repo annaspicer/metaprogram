@@ -1,564 +1,471 @@
-/* Metaprofil 2.1 • local, bilingual, no remote services */
-(()=>{
-'use strict';
-const $=s=>document.querySelector(s), root=$('#app');
-const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
-let sr=false,db={app:'metaprofil',v:2,people:[],runs:[],defScope:'core'},base=null,invalid=false,failed=false,conflict=false,migrated=false;
-try{
- sr=localStorage.getItem('metaprofil.language')==='sr-Latn';
- base=localStorage.getItem(MPData.key);
- const data=base??localStorage.getItem(MPData.oldKey);
- if(data!==null){db=MPData.read(JSON.parse(data),MPBank.hr.m);migrated=base===null}
-}catch(e){if(e.name==='SecurityError')failed=true;else invalid=true}
-let page='home',rid='',pid='',tab='overview',cat='',query='',target='',detail=0,setup=null,exportOpts={notes:false,sensitive:false},lab=[4,4,4],labMode='deep',labFrom='',timer,offline=false;
-const t=(a,b)=>sr&&b?b:a;
-const bank=()=>sr?MPBank.sr:MPBank.hr, mp=n=>bank().m[n-1];
-const person=id=>db.people.find(p=>p.id===id), run=()=>db.runs.find(r=>r.id===rid), name=r=>person(r.personId)?.name||'—';
-const pct=x=>x==null?'—':(100*x).toFixed(1).replace('.',','), fmt=x=>x==null?'—':pct(x)+' %';
-const modes=()=>({quick:t('Brza samoprocjena','Brza samoprocena'),deep:t('Dubinska samoprocjena','Dubinska samoprocena'),int:'Intervju'});
-const contexts=['Posao','Partnerski odnos','Obitelj','Učenje','Kupnja i novac','Sport i zdravlje'];
-const translateContext=c=>sr?({'Obitelj':'Porodica','Kupnja i novac':'Kupovina i novac'}[c]||c):c;
-const ctx=r=>r.customContext?r.ctx:translateContext(r.ctx);
-const navs=()=>({home:t('Početna','Početna'),people:'Osobe',catalog:t('Obrasci','Obrasci'),lab:'Model',settings:t('Postavke','Podešavanja')});
-const paths={
- home:'M3 4h7v7H3z M14 4h7v4h-7z M3 15h7v5H3z M14 12h7v8h-7z',
- people:'M15 20v-2a6 6 0 0 0-12 0v2 M9 10a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7 M16 4a3 3 0 0 1 0 6 M18 13q4 1 4 7',
- catalog:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
- lab:'M2 19h20 M2 16q5 0 7-8t6 0 7 8 M12 4v15',
- settings:'M3 7h3m5 0h10M3 17h10m5 0h3 M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0 M18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0',
- quick:'M14 2 4 14h7l-1 8 10-12h-7z',deep:'M3 7l9-5 9 5-9 5z M3 12l9 5 9-5 M3 17l9 5 9-5',
- int:'M3 5q0-2 2-2h14q2 0 2 2v10q0 2-2 2H9l-6 4z M7 8h10M7 12h6',
- next:'M5 12h14m-6-6 6 6-6 6',back:'M19 12H5m6-6-6 6 6 6',plus:'M4 12h16M12 4v16',check:'M4 12l5 5L20 6',
- lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3',save:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',chart:'M4 20v-7m8 7V4m8 16V9'
-};
-const icon=k=>k?`<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`:'';
-const brand=()=>`<div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#9de4c8"/><path d="M7 24V11l11 12 11-12v13M12 11l6 6 6-6" fill="none" stroke="#10383a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Metaprofil<small>2.1.1</small></div>`;
-function art(){
- const lines=Array.from({length:38},(_,i)=>{
- const a=i/37;
- return `<ellipse cx="${234+35*Math.sin(a*4)}" cy="${188+22*Math.cos(a*4)}" rx="${57+i*3.4}" ry="${34+i*2.35}" transform="rotate(${-68+123*a} 240 190)" stroke="${i%9===0?'#ffd3a1':'url(#grad)'}" opacity="${.55+.4*Math.sin(a*3)}"/>`}).join('');
- return `<svg aria-hidden="true" class="art" viewBox="0 0 485 380" fill="none"><defs><linearGradient id="grad" x2="95%" y2="90%"><stop stop-color="#7cefc3"/><stop offset="1" stop-color="#77b5c6"/></linearGradient></defs><g stroke-width="1.25">${lines}</g><circle cx="238" cy="187" r="13" fill="#ffb57d"/><circle cx="238" cy="187" r="22" stroke="#ffb57d" opacity=".55"/><circle cx="350" cy="100" r="5" fill="#aeffdc"/><circle cx="127" cy="278" r="6" fill="#ffb57d"/></svg>`;
+'use strict'
+const $=s=>document.querySelector(s),root=$('#root'),modal=$('#modal')
+const esc=x=>String(x??'').replace(/[<>"'&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[c]))
+const uid=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2)
+let db={runs:[],lang:'hr',dark:false,plans:[],rev:0},storage,transient=false,blocked=false
+let page='home',id='',timer,promptEvent,level=0,mode='quick',left='',right='',query='',category='',selected='',activeTab='all'
+const T=(h,s=h)=>db.lang==='sr'?s:h,L=s=>localize(s,db.lang),cat=()=>banks[db.lang],M=n=>cat()[n-1],get=k=>db.runs.find(r=>r.id===k),run=()=>get(id)
+const pct=x=>x==null?'—':Math.round(100*x)+'%',date=r=>isNaN(Date.parse(r.date))?'—':new Date(r.date).toLocaleDateString(T('hr-HR','sr-Latn-RS'))
+const contexts=()=>['Posao i karijera',T('Privatni život','Privatan život'),'Partnerski odnosi',T('Obitelj','Porodica'),T('Financije','Finansije'),'Sport','Učenje','Sukob','Stres','Donošenje odluka',T('Vlastiti kontekst','Sopstveni kontekst')]
+const name=k=>({quick:T('Brza procjena','Brza procena'),standard:T('Standardna procjena','Standardna procena'),deep:T('Dubinska procjena','Dubinska procena'),nav:'Navigator',int:'Intervju',map:'Preslikavanje'})[k]
+const times={quick:'5–8',standard:'12–20',deep:'30–50',nav:'10–20',int:'20–60'}
+const desc=k=>({
+quick:T('Upoznaj osnovne obrasce svoje motivacije i načina razmišljanja.','Upoznaj osnovne obrasce svoje motivacije i načina razmišljanja.'),
+standard:T('Istraži kako komuniciraš, planiraš i donosiš odluke.','Istraži kako komuniciraš, planiraš i donosiš odluke.'),
+deep:T('Sagledaj svoje obrasce u detalje, od uvjerenja do ponašanja.','Sagledaj svoje obrasce detaljno, od uverenja do ponašanja.'),
+nav:'21 '+T('situacijski zadatak','situacioni zadatak'),int:T('Vođeni razgovor','Vođeni razgovor'),map:T('Iz jedne situacije u drugu','Iz jedne situacije u drugu')
+})[k]
+const icons={
+ home:'M3 10 12 3 21 10V20Q21 21 19 21H15V14H9V21H5Q3 21 3 19Z',
+ history:'M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l4 2',
+ compare:'M4 20v-7h4v7zM10 20V4h4v16zM16 20V9h4v11z',
+ book:'M12 6Q6 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
+ moon:'M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z',sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
+ settings:'M9 4l1-2h4l1 2 2 1 2-.3 2 3.5-1.6 1.7v4.2l1.6 1.7-2 3.5-2-.3-2 1-1 2h-4l-1-2-2-1-2 .3-2-3.5 1.6-1.7V10L3 8.2l2-3.5L7 5ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+ play:'M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14M12 17v.1',
+ clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',close:'M5 5l14 14m0-14L5 19',
+ quick:'M14 2 3 14h8l-1 8 11-13h-8Z',standard:'M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5',
+ deep:'M2 9l5-6h10l5 6-10 12ZM2 9h20M12 21 8 9l4-6 4 6Z',
+ nav:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 8l-2 6-6 2 2-6Z',
+ int:'M16 13a2 2 0 0 1-2 2H7l-5 3V5q0-2 2-2h10q2 0 2 2ZM20 8q2 0 2 2v12l-5-3h-6q-2 0-2-1M6 8h6M6 11h3',
+ map:'M9 5a8 8 0 1 1 0 14 8 8 0 1 1 0-14M15 5a8 8 0 1 1 0 14 8 8 0 1 1 0-14',
+ lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+ down:'M6 9l6 6 6-6',download:'M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5',
+ list:'M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2',plus:'M4 12h16M12 4v16',
+ star:'M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4M19 1v6M16 4h6',
+ check:'M4 12l5 5L20 6',globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
+ trash:'M3 6h18M6 6l1 15h10l1-15M10 10v7m4-7v7M9 6V3h6v3'
 }
-const A=(cmd,arg='')=>`data-act="${cmd}" data-arg="${esc(arg)}"`;
-const btn=(label,cmd,arg='',cls='btn',sym='',disabled=false)=>`<button type="button" class="${cls}" ${A(cmd,arg)} ${disabled?'disabled':''}>${icon(sym)}${esc(label)}</button>`;
-const back=(cmd='home',label=t('Natrag','Nazad'),arg='')=>btn(label,cmd,arg,'link','back');
-const field=(label,body)=>`<label class="field">${esc(label)}${body}</label>`;
-const inp=(id,value='',placeholder='',type='text')=>`<input id="${id}" type="${type}" placeholder="${esc(placeholder)}" value="${esc(value)}" maxlength="160">`;
-const area=(id,value='')=>`<textarea id="${id}" rows="3">${esc(value)}</textarea>`;
-const check=(id,label,state)=>`<label class="check"><input type="checkbox" id="${id}" ${state?'checked':''}>${esc(label)}</label>`;
-const select=(id,options,value)=>`<select id="${id}">${options.map(([k,v])=>`<option value="${esc(k)}" ${String(value)===String(k)?'selected':''}>${esc(v)}</option>`).join('')}</select>`;
-const track=(ratio,color='')=>`<div class="track"><i style="width:${100*ratio}%;${color?'background:'+color:''}"></i></div>`;
-const tag=(label,c='tag')=>`<span class="${c}">${esc(label)}</span>`;
-const box=(content,c='card')=>`<section class="${c} stack">${content}</section>`;
-const warn=msg=>`<div class="notice">${msg}</div>`;
-const empty=msg=>`<div class="empty">${msg}</div>`;
-const symbol=k=>`<span class="symbol ${k}">${icon(k)}</span>`;
-const labelRun=r=>name(r)+' · '+ctx(r)+' · '+modes()[r.mode]+' · '+r.date;
-function toast(msg){clearTimeout(timer);$('#toast').textContent=msg;timer=setTimeout(()=>$('#toast').textContent='',4300)}
-function persist(){
- if(invalid||conflict)return false;
+const icon=(k,s=19)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="'+(k==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
+const btn=(a,t,c='soft',i='',extra='')=>'<button type="button" class="'+c+'" data-a="'+esc(a)+'" '+extra+'>'+(i?icon(i):'')+t+'</button>'
+const ib=(a,k,label)=>btn(a,'','ib',k,'title="'+label+'" aria-label="'+label+'"')
+const opt=(k,v,t)=>'<option value="'+esc(k)+'" '+(k===v?'selected':'')+'>'+esc(t)+'</option>'
+const tag=(i)=>'<span class="symbol '+i+'">'+icon(i,27)+'</span>'
+const head=(t,sub='',b='')=>'<div class="row spread title"><div><h1>'+t+'</h1>'+(sub?'<p>'+sub+'</p>':'')+'</div>'+b+'</div>'
+const block=(title,body)=>'<section class="panel"><h2>'+title+'</h2>'+body+'</section>'
+function toast(s){$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',3500)}
+function warn(){ $('#warn').textContent=blocked?T('Podaci su promijenjeni u drugoj kartici. Preuzmi kopiju pa osvježi stranicu.','Podaci su promenjeni u drugoj kartici. Preuzmi kopiju pa osveži stranicu.'):transient?T('Trajna pohrana nije dostupna. Prije izlaska izvezi JSON.','Trajno čuvanje nije dostupno. Pre izlaska izvezi JSON.'):'' }
+function save(){
+ if(!storage||blocked)return warn()
+ let snapshot=structuredClone(db),tx=storage.transaction('state','readwrite'),st=tx.objectStore('state'),req=st.get('v3')
+ db.rev++
+ req.onsuccess=()=>{if((req.result?.rev||0)!==snapshot.rev){blocked=true;warn();return}snapshot.rev++;st.put(snapshot,'v3')}
+ tx.onabort=tx.onerror=()=>{transient=true;warn()}
+}
+async function boot(){
  try{
-  if(localStorage.getItem(MPData.key)!==base){conflict=true;return false}
-  const value=JSON.stringify(db);localStorage.setItem(MPData.key,value);base=value;failed=false;migrated=false;return true;
- }catch(e){failed=true;return false}
+  db=await new Promise((ok,no)=>{
+   let req=indexedDB.open('metaprofil-3'+location.pathname.replace(/index\.html$/,''),1)
+   req.onupgradeneeded=()=>req.result.createObjectStore('state')
+   req.onsuccess=()=>{storage=req.result;let load=storage.transaction('state').objectStore('state').get('v3');load.onsuccess=()=>ok(load.result||db);load.onerror=no}
+   req.onerror=req.onblocked=no
+  })
+ }catch{transient=true}
+ warn()
+ if(location.hash==='#history')page='history'
+ draw()
+ if(location.hash==='#quick')setup('quick')
+ if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').then(reg=>{window.reg=reg;reg.addEventListener('updatefound',()=>{let w=reg.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)toast(T('Dostupna je nadogradnja u postavkama.','Dostupno je ažuriranje u podešavanjima.'))})})}).catch(()=>toast(T('Rad bez mreže nije dostupan.','Rad bez mreže nije dostupan.')))
 }
-function save(){persist();if($('#status'))$('#status').innerHTML=statusBox()}
-function statusBox(){
- let msg=invalid?t('Pohranjeni zapis ne mogu pročitati. Pisanje je zaustavljeno. Preuzmi izvornik u postavkama.','Sačuvani zapis ne mogu da pročitam. Upis je zaustavljen. Preuzmi original u podešavanjima.'):conflict?t('Podaci su promijenjeni u drugoj kartici. Preuzmi kopiju pa osvježi stranicu.','Podaci su promenjeni u drugoj kartici. Preuzmi kopiju pa osveži stranicu.'):failed?t('Promjene su samo u memoriji. Preuzmi kopiju prije zatvaranja.','Promene su samo u memoriji. Preuzmi kopiju pre zatvaranja.'):'';
- return (msg?warn(esc(msg)+' '+btn(t('Preuzmi kopiju','Preuzmi kopiju'),'backup','','link')):'')+(offline?warn(t('Rad bez mreže nije spreman. Ponovno učitaj uz mrežnu vezu.','Rad bez mreže nije spreman. Ponovo učitaj uz mrežnu vezu.')):'');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e})
+function pop(title,s){
+ modal.innerHTML='<div class="row spread"><h2>'+title+'</h2>'+ib('close','close','Zatvori')+'</div>'+s
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
 }
-function listRow(r){
- const done=r.scope.filter(n=>BF.complete(r,mp(n))).length;
- return `<button class="item" ${A('open',r.id)}>${symbol(r.mode)}<div class="grow stack tight"><div><h3>${esc(name(r))} · ${esc(ctx(r))}</h3><div class="meta">${modes()[r.mode]} · ${esc(r.date)}</div></div>${r.done?'':track(done/r.scope.length)}</div><div class="stack tight">${tag(r.done?done+' / '+r.scope.length:t('Nastavi','Nastavi'),r.done?'chip':'tag')}</div>${icon('next')}</button>`;
-}
-function modeCards(chosen){
- const help={quick:t('Jedan odgovor po paru ili po pojedinom polu. Za prvi pregled.','Jedan odgovor po paru ili po pojedinačnom polu. Za prvi pregled.'),deep:t('Tri odgovora po paru ili polu. Provjeri koliko su tvoji odgovori usklađeni.','Tri odgovora po paru ili polu. Proveri koliko su tvoji odgovori usklađeni.'),int:t('Postavljaj otvorena pitanja i bilježi jezične markere.','Postavljaj otvorena pitanja i beleži jezičke markere.')};
- return `<div class="three">${Object.entries(modes()).map(([k,label])=>`<button class="tile ${chosen===k?'chosen':''}" ${A(chosen?'mode':'start',k)} ${chosen?'aria-pressed="'+(k===chosen)+'"':''}><div class="spread">${symbol(k)}${chosen===k?icon('check'):icon('next')}</div><h3>${label}</h3><p>${help[k]}</p><div class="end">${k==='int'?'Dirichlet + Fuzzy':k==='deep'?'3× · Bayes + Fuzzy':'1× · Bayes + Fuzzy'}</div></button>`).join('')}</div>`;
+function go(k){modal.close();page=k;draw();scrollTo(0,0)}
+function draw(){
+ document.documentElement.lang=T('hr','sr-Latn');document.documentElement.classList.toggle('dark',db.dark)
+ const nav={home:'Početna',history:'Moji profili',compare:T('Usporedba','Poređenje'),book:'Katalog'}
+ $('#head').innerHTML='<div class="wrap bar">'+btn('home','<img width="39" height="39" src="logo.svg" alt="">Metaprofil <span>3.0</span>','brand')+'<nav>'+Object.entries(nav).map(([k,v])=>btn(k,v,'tab '+((page==='result'?'history':page)===k?'active':''),k)).join('')+'</nav><div class="row actions">'+btn('language',db.lang.toUpperCase()+icon('down',14),'lng','globe')+ib('theme',db.dark?'sun':'moon',T('Promijeni temu','Promeni temu'))+ib('settings','settings',T('Postavke','Podešavanja'))+'</div></div>'
+ root.innerHTML=({home,history:profiles,book:catalog,compare:compareView,test:question,result:resultView})[page]()
+ warn()
 }
 function home(){
- const drafts=db.runs.filter(r=>!r.done),done=db.runs.filter(r=>r.done),latest=done[0];
- return `${migrated?warn(t('Prethodna mjerenja učitana su u 2.1. Stara kopija ostaje sačuvana.','Prethodna merenja učitana su u 2.1. Stara kopija ostaje sačuvana.')):''}
- <section class="hero">${art()}<div class="copy stack"><div class="eyebrow">Bayesian–Fuzzy · 2.1</div><h2>${t('Kako razmišljaš i odlučuješ?','Kako razmišljaš i odlučuješ?')}</h2><p>${t('Istraži kako se tvoji obrasci mijenjaju na poslu, kod kuće ili u sportu. Odaberi situaciju i odgovaraj imajući je na umu.','Istraži kako se tvoji obrasci menjaju na poslu, kod kuće ili u sportu. Izaberi situaciju i odgovaraj imajući je na umu.')}</p><div class="actions">${btn(t('Novo mjerenje','Novo merenje'),'start','quick','btn warm','plus')}${btn('Isprobaj model','lab','','link')}</div></div></section>
- ${drafts.length?box(`<h2>${t('Nastavi gdje si stao','Nastavi gde si stao')}</h2>${drafts.map(listRow).join('')}`,'') :''}
- <section class="stack"><div class="spread"><h2>${t('Odaberi način mjerenja','Izaberi način merenja')}</h2>${tag('60 obrazaca','chip')}</div>${modeCards()}</section>
- <section class="stack"><div class="spread"><h2>${t('Zadnji rezultati','Poslednji rezultati')}</h2>${btn(t('Sve osobe','Sve osobe'),'people','','link','people')}</div>
- ${latest?done.slice(0,5).map(listRow).join(''):empty(t('Ovdje će se pojaviti tvoji završeni profili. Za pregled bez spremanja odaberi „Isprobaj model”.','Ovde će se pojaviti tvoji završeni profili. Za pregled bez čuvanja izaberi „Isprobaj model”.'))}</section>
- <p class="small">${disclaimer()}</p>`;
+ let r=db.runs.find(x=>!x.done&&!x.old)
+ return '<section class="hero"><div><span class="eyebrow">'+icon('star',18)+T('Osobni razvoj','Lični razvoj')+'</span><h1>'+T('Otkrij svoje obrasce','Otkrij svoje obrasce')+'<em>.</em></h1><p>'+T('Istraži kako razmišljaš, što te pokreće i kako donosiš odluke u različitim situacijama.','Istraži kako razmišljaš, šta te pokreće i kako donosiš odluke u različitim situacijama.')+'</p><div class="row">'+(r?btn('open:'+r.id,T('Nastavi procjenu','Nastavi procenu')+' · '+(r.i+1),'primary','play'):btn('setup:quick',T('Započni procjenu','Započni procenu'),'primary','play'))+btn('about','Kako radi?','text','help')+'</div></div></section>'+
+ '<div class="row spread section"><h2>'+T('Odaberi procjenu','Izaberi procenu')+'</h2>'+btn('differences',T('Usporedi procjene','Uporedi procene'),'text','compare')+'</div><div class="grid">'+modes.slice(0,3).map((k,i)=>'<button class="panel card" data-a="setup:'+k+'"><span class="row spread">'+tag(k)+'<span class="time">'+icon('clock',16)+times[k]+' min</span></span><strong>'+name(k)+'</strong><span class="description">'+desc(k)+'</span><span class="row spread cardfoot"><span class="row">'+icon('list',17)+['30–35','83–90','171–222'][i]+' pitanja</span><b>'+T('Odaberi','Izaberi')+'</b></span></button>').join('')+'</div>'+
+ '<h2 class="section">'+T('Dodatni alati','Dodatni alati')+'</h2><div class="grid tools">'+['nav','int','map'].map(k=>'<button class="panel tool" data-a="'+(k==='map'?'compare':'setup:'+k)+'">'+tag(k)+'<span><strong>'+name(k)+'</strong><small>'+desc(k)+'</small></span></button>').join('')+'</div>'+
+ '<footer>'+icon('lock',16)+T('Odgovori ostaju u ovom pregledniku.','Odgovori ostaju u ovom pregledaču.')+btn('settings',T('Instalacija i podaci','Instalacija i podaci'),'text')+'</footer>'
 }
-const disclaimer=()=>t('Ovo je alat za razgovor i samopromatranje. Nije psihometrijski validiran. Ne koristi rezultate za dijagnozu, zapošljavanje ili ocjenjivanje osobe.','Ovo je alat za razgovor i samoposmatranje. Nije psihometrijski validiran. Ne koristi rezultate za dijagnozu, zapošljavanje ili ocenjivanje osobe.');
-function allScope(s){
- const ids=s.scope==='core'?MPBank.core:s.scope==='custom'?s.custom:bank().m.map(m=>m.n);
- return ids.filter(n=>!s.exclude||!mp(n).sens);
+function setup(k){
+ mode=k
+ const interview=k==='int',extra=k==='deep'||interview
+ pop(name(k),'<div class="stack"><label>'+T('Vrsta procjene','Vrsta procene')+'<select id="mode">'+modes.map(m=>opt(m,k,name(m)+' · '+times[m]+' min')).join('')+'</select></label><label>'+T('Ime ili nadimak','Ime ili nadimak')+'<input maxlength="70" id="person" list="people" value="'+esc(db.runs[0]?.person||'')+'" placeholder="Ja"><datalist id="people">'+[...new Set(db.runs.map(r=>r.person))].map(s=>opt(s,'',s)).join('')+'</datalist></label><label>Kontekst<select id="ctx">'+contexts().map((c,i)=>opt(i,0,c)).join('')+'</select></label><input id="custom" maxlength="120" hidden placeholder="'+T('Opiši situaciju','Opiši situaciju')+'">'+
+ (interview?'<label>'+T('Opseg','Obim')+'<select id="extent"><option value="short">'+T('Osnovni razgovor','Osnovni razgovor')+' · 12</option><option value="all">'+T('Cijeli katalog','Ceo katalog')+'</option>'+cat().filter(m=>m.n!==60&&!m.sens).map(m=>opt(m.n,0,m.name)).join('')+'</select></label>':'')+
+ (extra?'<label class="row"><input type="checkbox" id="sens">'+T('Uključi osjetljive teme 50–56 u puni opseg','Uključi osetljive teme 50–56 u puni opseg')+'</label>':'')+
+ '<small>'+(k==='nav'?T('Zadaci se odnose na različite situacije. Kontekst je oznaka zapisa.','Zadaci se odnose na različite situacije. Kontekst je oznaka zapisa.'):T('Odgovaraj za odabranu situaciju. Napredak se sprema nakon svakog odgovora.','Odgovaraj za izabranu situaciju. Napredak se čuva posle svakog odgovora.'))+'</small>'+btn('start','Započni','primary','play')+'</div>')
 }
-function start(mode,p='',prev=null){
- setup={mode,person:p||db.people[0]?.id||'',newName:db.people.length?'':'Ja',ctx:prev?.customContext?'own':prev?.ctx||'Posao',customCtx:prev?.customContext?prev.ctx:'',scope:prev?'custom':db.defScope,custom:prev?prev.scope.slice():MPBank.core.slice(),exclude:false};
- go('setup');
+function start(){
+ let c=+$('#ctx').value,ctx=c===10?$('#custom').value.trim():contexts()[c]
+ if(!ctx)return $('#custom').focus()
+ let person=$('#person').value.trim()||'Ja',extent=$('#extent')?.value
+ let scope=extent==='all'?scopeFor('deep',$('#sens').checked):+extent?[+extent]:mode==='nav'?[]:scopeFor(mode,$('#sens')?.checked)
+ let order=E.build(mode,scope)
+ let r={person,ctx,c,mode,scope,order,id:uid(),a:{},base:order.length,i:0,date:new Date().toISOString(),done:false}
+ id=r.id;db.runs.unshift(r);save();go('test')
 }
-function wizard(){
- const s=setup,scope=allScope(s),count=BF.sum(scope.map(n=>BF.size(mp(n),s.mode)));
- return `${modeCards(s.mode)}
- ${box(`<h2>${t('Osoba i kontekst','Osoba i kontekst')}</h2><div class="formgrid">
- <div class="stack tight">${field('Osoba',select('who',[...db.people.map(p=>[p.id,p.name]),['',t('+ Nova osoba','+ Nova osoba')]],s.person))}${!s.person?field(t('Ime ili nadimak','Ime ili nadimak'),inp('newName',s.newName)):''}</div>
- <div class="stack tight">${field('Kontekst',select('ctx',[...contexts.map(c=>[c,translateContext(c)]),['own',t('Drugi kontekst','Drugi kontekst')]],s.ctx))}${s.ctx==='own'?field('Opis',inp('customCtx',s.customCtx,t('Npr. vođenje tima','Npr. vođenje tima'))):''}</div></div>`)}
- ${box(`<h2>${t('Opseg','Obim')}</h2><div class="actions">${[['core',t('Jezgra · 14','Jezgro · 14')],['all','Puni profil · 60'],['custom',t('Vlastiti izbor','Sopstveni izbor')]].map(([k,v])=>btn(v,'scope',k,'pill '+(s.scope===k?'selected':''))).join('')}</div>
- ${s.scope==='custom'?`<div class="actions">${btn('Sve','pickcat','all','link')}${btn(t('Očisti','Očisti'),'pickcat','none','link')}${cats().map(([k,v])=>btn(v,'pickcat',k,'link')).join('')}</div><div class="formgrid">${bank().m.map(m=>check('m'+m.n,m.n+' · '+m.name,s.custom.includes(m.n))).join('')}</div>`:''}
- ${check('exclude',t('Izostavi osjetljive obrasce 50–56','Izostavi osetljive obrasce 50–56'),s.exclude)}
- <div class="soft">${t('Broj obrazaca','Broj obrazaca')} <b>${scope.length}</b> · ${s.mode==='int'?t('Broj pitanja','Broj pitanja')+' <b>'+scope.length+'</b>':t('Broj ocjena','Broj ocena')+' <b>'+count+'</b>'+(scope.includes(60)?' + '+t('otvoreno pitanje','otvoreno pitanje'):'')}<br>${t('Možeš zastati i nastaviti kasnije u istom pregledniku.','Možeš da zastaneš i nastaviš kasnije u istom pregledaču.')}</div>
- <small>${disclaimer()}</small><div class="spread">${back()}${btn(t('Započni','Započni'),'begin','','btn primary','next',!scope.length)}</div>`)}`;
-}
-function begin(){
- const s=setup;
- if(!s.person&&!s.newName.trim()||s.ctx==='own'&&!s.customCtx.trim())return toast(t('Unesi ime i kontekst.','Unesi ime i kontekst.'));
- const scope=allScope(s);if(!scope.length)return;
- if(!s.person){s.person=uid();db.people.unshift({id:s.person,name:s.newName.trim(),role:'',note:''})}
- rid=uid();const custom=s.ctx==='own';
- db.runs.unshift({id:rid,personId:s.person,ctx:custom?s.customCtx.trim():s.ctx,customContext:custom,mode:s.mode,scope,date:new Date().toLocaleDateString('hr-HR'),done:false,answers:{},note:'',step:0});
- save();go('question');
-}
-function cats(){return [...new Map(bank().m.map(m=>[m.cat,m.catName]))]}
-function steps(r){
- return r.scope.flatMap(n=>Array.from({length:r.mode==='deep'&&mp(n).type==='multi'?3:1},(_,round)=>({n,round})));
-}
-function current(){
- const r=run(),all=steps(r);r.step=Math.min(r.step||0,all.length-1);
- const {n,round}=all[r.step],m=mp(n),a=r.answers[n]||{};
- return {r,all,n,round,m,a};
-}
-function answer(){
- const {r,n,m}=current(),a=r.answers[n]??={};
- if(n===60)a.vals??=[];
- else a.x??=Array(BF.size(m,r.mode)).fill(r.mode==='int'?0:null);
- return a;
-}
-function stepOK(){
- const {r,m,a,round}=current();
- if(a.skip||a.legacy||m.n===60||r.mode==='int')return true;
- const k=m.poles.length;
- return m.type==='bi'?BF.complete(r,m):!!a.x&&a.x.slice(round*k,(round+1)*k).every(Number.isInteger);
-}
-function ratings(i,value,paired=false){
- const labels=paired?['A',t('Više A','Više A'),'A = B',t('Više B','Više B'),'B']:['0','1','2','3','4'];
- const descr=paired?[t('Potpuno A','Potpuno A'),'','', '',t('Potpuno B','Potpuno B')]:[t('Uopće ne','Uopšte ne'),t('Uglavnom ne','Uglavnom ne'),t('Djelomično','Delimično'),'Uglavnom da','Potpuno'];
- return `<div class="steps" role="group" aria-label="${paired?'A / B':t('Ocjena','Ocena')}">${labels.map((v,j)=>`<button ${A('rate',i+'-'+j)} aria-pressed="${value===j}" aria-label="${esc(v+' '+descr[j])}">${v}</button>`).join('')}</div><div class="ends"><span>${descr[0]}</span><span>${paired?'':descr[2]}</span><span>${descr[4]}</span></div>`;
-}
-function updateAnswered(){
- const r=run();
- if($('#answered'))$('#answered').textContent='Odgovoreno · '+r.scope.filter(n=>BF.complete(r,mp(n))).length+' / '+r.scope.length;
- const pick=$('#jump'),expanded=steps(r);
- if(pick?.options)for(const opt of pick.options){
-  const n=expanded[+opt.value].n;
-  opt.textContent=opt.textContent.replace(/ ✓$/,'')+(BF.complete(r,mp(n))?' ✓':'');
- }
+const context=r=>r.c>=0&&r.c<10?contexts()[r.c]:r.ctx
+const label=r=>[r.person,context(r),name(r.mode),date(r)].join(' · ')
+
+const scale=()=>T(['Uopće ne','Uglavnom ne','Ponekad','Uglavnom da','Potpuno'],['Uopšte ne','Uglavnom ne','Ponekad','Uglavnom da','Potpuno'])
+function rating(v,prefix='rate'){
+ return '<div class="scale">'+scale().map((t,j)=>btn(prefix+':'+j,'<b>'+j+'</b><span>'+t+'</span>',v===j?'picked':'','','aria-pressed="'+(v===j)+'"')).join('')+'</div>'
 }
 function question(){
- const {r,all,m,a,n,round}=current(),k=m.poles.length,xx=a.x||[],last=r.step===all.length-1;
- const answered=r.scope.filter(n=>BF.complete(r,mp(n))).length;
- let body='';
- if(a.legacy)body=warn(t('Sačuvan je stari rang. Možeš ga zadržati ili unijeti nove ocjene.','Sačuvan je stari rang. Možeš ga zadržati ili uneti nove ocene.')+' '+btn(t('Nove ocjene','Nove ocene'),'replace','','link'));
- else if(n===60)body=`<p>${esc(m.q)}</p><small>${t('Upiši do pet odgovora vlastitim riječima. Ovaj se obrazac ne boduje.','Unesi do pet odgovora svojim rečima. Ovaj obrazac se ne boduje.')}</small>${Array.from({length:5},(_,i)=>field(String(i+1),inp('val'+i,a.vals?.[i]))).join('')}`;
- else if(r.mode==='int')body=`<strong>${esc(m.q)}</strong><p>${t('Zabilježi zasebne markere iz razgovora. Bez markera nema procjene.','Zabeleži zasebne markere iz razgovora. Bez markera nema procene.')}</p>${m.poles.map((p,i)=>`<div class="qa"><strong>${esc(p.name)}</strong><p>${esc(p.mk)}</p><div class="stepper">${btn('−','minus',i)}<input type="number" min="0" step="1" id="mark${i}" aria-label="${esc(p.name)}" value="${xx[i]||0}">${btn('+','plus',i)}</div></div>`).join('')}`;
- else if(m.type==='bi'){
- body=`<div class="qa"><strong>${t('Koji te opis bolje predstavlja u ovoj situaciji?','Koji te opis bolje predstavlja u ovoj situaciji?')}</strong><div class="two">${m.poles.map((p,i)=>`<div class="pair"><b>${i?'B':'A'}</b> · ${esc(p.st)}</div>`).join('')}</div>${ratings(0,xx[0],true)}</div>`;
- if(r.mode==='deep')body+=`<p>${t('Ocijeni koliko se svaka sljedeća tvrdnja odnosi na tebe.','Oceni koliko se svaka sledeća tvrdnja odnosi na tebe.')}</p>${m.extra[0].map((s,i)=>`<div class="qa"><strong>${esc(s)}</strong>${ratings(i+1,xx[i+1])}</div>`).join('')}`;
- }else body=`<p>${t('Koliko se svaka tvrdnja odnosi na tebe? Možeš dati istu ocjenu više puta.','Koliko se svaka tvrdnja odnosi na tebe? Možeš dati istu ocenu više puta.')}</p>${m.poles.map((p,i)=>`<div class="qa"><strong>${esc(round?m.extra[i][round-1]:p.st)}</strong>${ratings(round*k+i,xx[round*k+i])}</div>`).join('')}`;
- return `<div class="question stack"><div class="spread"><div><strong>${esc(name(r))} · ${esc(ctx(r))}</strong><p class="small">${modes()[r.mode]}</p></div>${btn('Pauza','home')}</div>
- ${track((r.step+1)/all.length)}<div class="spread small"><span>Korak ${r.step+1} / ${all.length}</span><span id="answered">${t('Odgovoreno','Odgovoreno')} · ${answered} / ${r.scope.length}</span></div>
- ${box(`<div class="spread"><span class="eyebrow">${m.catName} / ${n}</span>${r.mode==='deep'&&m.type==='multi'?tag('Krug '+(round+1)+' / 3'):''}</div><h2>${esc(m.name)}</h2>
- ${m.sens?warn(t('Osjetljiv obrazac. Možeš ga preskočiti.','Osetljiv obrazac. Možeš da ga preskočiš.')):''}
- ${a.skip?warn(t('Preskočen obrazac.','Preskočen obrazac.')+' '+btn(t('Odgovori','Odgovori'),'unskip','','link')):body}
- <details ${a.note?'open':''}><summary>${t('Bilješka','Beleška')}</summary>${field(t('Uz ovaj obrazac','Uz ovaj obrazac'),area('qnote',a.note))}</details>
- <div class="spread"><div class="actions">${btn(t('Natrag','Nazad'),'prev','','btn','back',r.step===0)}${btn(t('Preskoči obrazac','Preskoči obrazac'),'skip','','link')}</div>
- <button class="btn primary" data-act="next" id="next" ${stepOK()?'':'disabled'}>${last?t('Pregledaj odgovore','Pregledaj odgovore'):t('Dalje','Dalje')}${icon('next')}</button></div>`)}
- ${field(t('Prijeđi na korak','Pređi na korak'),select('jump',all.map(({n,round},i)=>[i,(i+1)+'. '+mp(n).name+(r.mode==='deep'&&mp(n).type==='multi'?' · '+(round+1)+'/3':'')+(BF.complete(r,mp(n))?' ✓':'')]),r.step))}
- <div class="spread">${btn(t('Pregled i završetak','Pregled i završetak'),'review','','link')}${btn(t('Obriši nacrt','Obriši nacrt'),'discard','','btn danger')}</div></div>`;
+ let r=run(),k=r.order[r.i],a=r.a[k],total=E.limit(r),main='',m=M(k.split('-')[0]),nav=r.mode==='nav',interview=r.mode==='int'
+ if(nav){m=M(navigatorItems[r.i][0]); main=navQuestion(r,a,m)}
+ else if(interview){
+ let counts=a?.counts||[]
+ main='<h2>'+esc(m.q)+'</h2><textarea id="notes" rows="4" maxlength="4000" placeholder="'+L('Bilješke iz razgovora')+'">'+esc(a?.note)+'</textarea><p>'+T('Zabilježi koliko puta prepoznaješ pojedini obrazac u odgovoru.','Zabeleži koliko puta prepoznaješ pojedini obrazac u odgovoru.')+'</p>'+m.poles.map((p,j)=>'<div class="row spread line"><div><b>'+esc(p.name)+'</b><small>'+esc(p.mk)+'</small></div><div class="row">'+btn('less:'+j,'−')+'<b>'+(counts[j]||0)+'</b>'+btn('more:'+j,'+')+'</div></div>').join('')
+ }else main='<p>'+T('Koliko se ova tvrdnja odnosi na tebe?','Koliko se ova tvrdnja odnosi na tebe?')+'</p><h2>'+esc(E.statement(k,db.lang))+'</h2>'+rating(a)
+ let end=r.i===r.order.length-1&&r.order.length===total
+ return '<div class="narrow"><div class="row spread"><h2>'+name(r.mode)+'</h2>'+btn('home',T('Spremi i izađi','Sačuvaj i izađi'),'text','close')+'</div><p>'+esc(r.person)+' · '+esc(context(r))+'</p><section class="panel quest"><div class="row spread"><b class="purple">'+esc(m.name)+'</b><small>'+(r.i+1)+' / '+(r.base===total?'':T('do ','do '))+total+'</small></div><progress max="'+total+'" value="'+(r.i+1)+'"></progress>'+main+
+ '<div class="row spread qfoot">'+btn('back','Prethodno','soft','',''+(r.i?'':'disabled'))+'<div class="row">'+btn('skip','Preskoči','text')+btn('next',end?'Završi':T('Dalje','Dalje'),'primary')+'</div></div></section><small>'+T('Pitanja možeš preskočiti. Preskočeni odgovori ne ulaze u izračun.','Pitanja možeš preskočiti. Preskočeni odgovori ne ulaze u obračun.')+'</small></div>'
 }
-function review(){
- const r=run(),valid=r.scope.filter(n=>BF.complete(r,mp(n))).length;
- return `<div class="question stack">${back('question')}${box(`<h2>${esc(name(r))} · ${esc(ctx(r))}</h2><p>${t('Odgovoreni obrasci','Odgovoreni obrasci')} · ${valid} / ${r.scope.length}</p>${track(valid/r.scope.length)}
- ${valid<r.scope.length?warn(t('Nepotpuni i preskočeni obrasci ne ulaze u izračun. Odaberi obrazac za izmjenu prije završetka.','Nepotpuni i preskočeni obrasci ne ulaze u obračun. Izaberi obrazac za izmenu pre završetka.')):''}
- ${field(t('Bilješka uz mjerenje','Beleška uz merenje'),area('rnote',r.note))}
- ${btn(t('Završi i prikaži profil','Završi i prikaži profil'),'finish','','btn primary','check',!valid)}`)}
- ${r.scope.map(n=>`<button class="item" ${A('editstep',n)}><strong class="grow">${n} · ${esc(mp(n).name)}</strong>${BF.complete(r,mp(n))?tag('OK'):tag(r.answers[n]?.skip?'Preskočeno':t('Nepotpuno','Nepotpuno'),'chip amber')}${icon('next')}</button>`).join('')}</div>`;
+function navQuestion(r,a,m){
+ let [n,q,type,subset]=navigatorItems[r.i],s='<h2>'+esc(L(q))+'</h2>'
+ if(type==='text')return s+'<textarea id="navtext" rows="6" maxlength="4000" placeholder="'+T('Upiši odgovor','Upiši odgovor')+'">'+esc(a)+'</textarea>'
+ if(type==='rank')return s+[0,1,2].map(j=>'<div class="row line"><b>'+(j+1)+'</b><input maxlength="150" data-rank="'+j+'" placeholder="'+T('Vrijednost','Vrednost')+'" value="'+esc(a?.[j])+'">'+(j?btn('raise:'+j,T('Pomakni više','Pomeri više')):'')+'</div>').join('')
+ if(type==='timeline')return s+'<div class="axis"><b>'+T('Lijevo','Levo')+'</b><b>Sada</b><b>Desno</b></div>'+['Prošlost','Budućnost'].map((t,j)=>'<label>'+t+'<input type="range" min="-10" max="10" value="'+(a?.[j]??0)+'" data-time="'+j+'"></label>').join('')+'<p>'+T('Pomakni klizače ili potvrdi sredinu.','Pomeri klizače ili potvrdi sredinu.')+'</p>'+btn('center','Oboje u sredini')
+ if(type==='ten'||type==='rate')return s+m.poles.map((p,j)=>'<div class="line"><b>'+esc(p.name)+'</b><small>'+esc(p.st)+'</small>'+(type==='ten'?'<div class="ten">'+Array.from({length:10},(_,i)=>btn('sub:'+j+':'+(i+1),i+1,a?.[j]===i+1?'picked':'soft')).join('')+'</div>':rating(a?.[j],'sub:'+j))+'</div>').join('')
+ if(type==='shapes')s+='<svg viewBox="0 0 300 82" width="100%" height="110" fill="#ad87f7" stroke="#6740bf"><rect x="48" y="12" width="42" height="58" rx="4"/><rect x="126" y="12" width="42" height="58" rx="4"/><rect transform="rotate(22 224 41)" x="203" y="12" width="42" height="58" rx="4"/></svg>'
+ return s+'<div class="stack">'+m.poles.map((p,j)=>(subset&&!subset.includes(j)||type==='second'&&r.a[r.i-1]===j)?'':btn('one:'+j,'<b>'+esc(p.name)+'</b>'+(n===39||n===57?'':'<small>'+esc(p.st)+'</small>'),'choice '+(a===j?'picked':''))).join('')+'</div>'
 }
-function rows(r){
- return r.scope.map(n=>({m:mp(n),s:BF.score(r,mp(n))})).filter(x=>x.s).sort((a,b)=>b.s.bf-a.s.bf||a.m.n-b.m.n);
+function validNav(i,v){
+ let [n,,type,indices]=navigatorItems[i],m=M(n)
+ if(type==='text')return typeof v==='string'&&v.trim().length>0
+ if(['rank','timeline','ten','rate'].includes(type)){
+  let len=type==='rank'?3:type==='timeline'?2:m.poles.length
+  return Array.isArray(v)&&v.length===len&&Array.from(v).every(x=>type==='rank'?typeof x==='string'&&x.trim():Number.isInteger(x)&&x>=(type==='timeline'?-10:type==='ten'?1:0)&&x<=(type==='rate'?4:10))
+ }
+ return Number.isInteger(v)&&!!m.poles[v]&&(!indices||indices.includes(v))
 }
-const leader=(m,s)=>s.tie?'Podjednako':m.poles[s.first].name;
-const bands=p=>[t('Vrlo nisko','Vrlo nisko'),'Nisko',t('Srednje','Srednje'),'Visoko','Vrlo visoko'].map((l,i)=>`<div class="band"><span>${l}</span>${track(p.mu[i],['#63818b','#5986aa','#635eaa','#369f92','#00675e'][i])}<b>${p.mu[i].toFixed(2).replace('.',',')}</b></div>`).join('');
-function poleView(label,p,raw=''){
- return `<div class="stack inset"><div class="spread"><h3>${esc(label)}</h3><span class="score">${pct(p.mean)} / 100</span></div>${raw?`<small>${esc(raw)}</small>`:''}<div class="track ci"><i style="left:${p.lo*100}%;width:${100*(p.hi-p.lo)}%"></i><b style="left:${p.mean*100}%"></b></div><div class="spread small"><span>${p.approx?'≈ ':''}95 % · ${pct(p.lo)} – ${pct(p.hi)}</span><strong>Fuzzy · ${pct(p.bf)}</strong></div><div class="stack tight">${bands(p)}</div></div>`;
+function change(v,refresh=true){
+ let r=run(),k=r.order[r.i]
+ if(r.mode==='nav'&&[8,13].includes(r.i)&&r.a[r.i+1]===v)delete r.a[r.i+1]
+ if(r.mode!=='nav'&&r.mode!=='int'&&r.a[k]!==v){
+ let keep=Math.max(r.base,r.i+1)
+ for(const key of r.order.splice(keep))delete r.a[key]
+ }
+ r.a[k]=v;save()
+ if(refresh)draw()
 }
-function metrics(s,h){
- const terms=[['D','Razlika',s.D],['I','Vrh',s.I],['B','Ravnoteža',s.B],['H','Entropija',s.H],['U','Nesigurnost',s.U]];
- if(h)terms.push(['C',t('Dosljednost','Doslednost'),h.C],['F',t('Promjena','Promena'),h.F]);
- return `<div class="metrics">${terms.map(([k,label,v])=>`<div class="metric"><small>${k} · ${label}</small><b>${pct(v)}</b></div>`).join('')}</div>`;
+function advance(skip){
+ let r=run(),k=r.order[r.i],a=r.a[k]
+ if(skip)change(null,false)
+ else if(!(r.mode==='nav'?validNav(r.i,a):r.mode==='int'?a&&(a.note.trim()||BF.sum(a.counts)):Number.isInteger(a)))return pop(T('Nedostaje odgovor','Nedostaje odgovor'),'<p>'+T('Dovrši odgovor ili preskoči pitanje.','Dovrši odgovor ili preskoči pitanje.')+'</p>'+btn('close','U redu','primary'))
+ if(r.i===r.order.length-1){
+ let extra=E.next(r)
+ if(extra)r.order.push(extra)
+ else{
+ if(!Object.values(r.a).some(v=>v!=null))return pop('Nema odgovora','<p>'+T('Vrati se na prethodna pitanja ili izbriši procjenu u Mojim profilima.','Vrati se na prethodna pitanja ili izbriši procenu u Mojim profilima.')+'</p>')
+ r.done=true;r.date=new Date().toISOString();level=0;save();return go('result')
+ }
+ }
+ r.i++;save();go('test')
 }
-const caution=s=>s.disagree?t('Odgovori se razilaze','Odgovori se razilaze'):s.low?'Malo markera':'';
-const expBF=()=>t('BF pokazuje razliku dvaju vodećih fuzzy rezultata na skali 0–100. Veći broj znači izraženiju razliku. U prikazuje nesigurnost razlike Bayesovih sredina.','BF pokazuje razliku dva vodeća fuzzy rezultata na skali 0–100. Veći broj znači izraženiju razliku. U prikazuje nesigurnost razlike Bajesovih sredina.');
-function scoreRow({m,s}){
- return `<button class="item" ${A('detail',m.n)}><span class="number">${String(m.n).padStart(2,'0')}</span><div class="grow stack tight"><div class="spread"><h3>${esc(m.name)}</h3><b class="score">BF ${pct(s.bf)}</b></div>${track(s.bf)}<div class="spread small"><span>${esc(leader(m,s))} ${caution(s)?tag(caution(s),'chip amber'):''}</span><span>U · ${pct(s.U)}</span></div></div>${icon('next')}</button>`;
-}
-function overview(r,rr){
- const rules=BF.combinations(rr,bank().rules),values=r.answers[60];
- return `${box(`<div class="spread"><h2>${t('Najizraženije razlike','Najizraženije razlike')}</h2>${tag('Bayes + Fuzzy')}</div><p>${expBF()}</p>
- ${rr.length?rr.slice(0,5).map(scoreRow).join(''):empty(t('Nema potpunih bodovanih odgovora.','Nema potpunih bodovanih odgovora.'))}
- ${btn(t('Prikaži sve obrasce','Prikaži sve obrasce'),'tab','all','link','next')}`)}
- ${values&&!values.skip&&values.vals?.some(v=>v.trim())?box(`<h2>${esc(mp(60).name)}</h2><div class="actions">${values.vals.filter(v=>v.trim()).map(v=>tag(v)).join('')}</div>`):''}
- ${box(`<h2>Pitanja za razgovor</h2><p>${t('Prijedlozi ovise o kombinaciji obrazaca. Provjeri s osobom odgovaraju li joj.','Predlozi zavise od kombinacije obrazaca. Proveri sa osobom da li joj odgovaraju.')}</p>
- ${rules.length?rules.map(rule=>`<div class="inset stack tight"><div class="spread"><strong>${esc(rule.title)}</strong>${tag(pct(rule.strength)+' / 100')}</div><div>${esc(rule.tip)}</div><small>${rule.ids.map(n=>Math.abs(n)+' · '+mp(Math.abs(n)).poles[n>0?0:1].name).join(' + ')}</small></div>`).join(''):empty(t('Nema dovoljno izraženih kombinacija za prijedlog.','Nema dovoljno izraženih kombinacija za predlog.'))}
- <details><summary>${t('Pojedinačni prijedlozi','Pojedinačni predlozi')}</summary><div class="stack">${rr.filter(o=>o.s.eligible).map(({m,s})=>`<div><b>${esc(m.name)} · ${esc(leader(m,s))}</b><p>${esc(m.poles[s.first].inf)}</p></div>`).join('')||'—'}</div></details>`)}
- ${r.note?box(`<h3>${t('Bilješka','Beleška')}</h3><p>${esc(r.note)}</p>`):''}
- <small>${disclaimer()}</small>`;
-}
-function allResults(r){
- const order=r.scope.map(n=>mp(n)).filter(m=>!cat||cat===m.cat);
- return `${categoryBar()}<div class="stack tight">${order.map(m=>{
-  const s=BF.score(r,m),a=r.answers[m.n];
-  if(s)return scoreRow({m,s});
-  const label=a?.legacy?t('Stari rang','Stari rang'):a?.skip?'Preskočeno':BF.complete(r,m)?'Tekst':'Bez rezultata';
-  return `<button class="item" ${A('detail',m.n)}><strong class="grow">${m.n} · ${esc(m.name)}</strong>${tag(label,'chip')}${icon('next')}</button>`;
- }).join('')||empty(t('Nema obrazaca u ovoj skupini.','Nema obrazaca u ovoj grupi.'))}</div>
- ${box(`<h2>${t('Bilješke','Beleške')}</h2>${r.scope.map(n=>r.answers[n]?.note?`<div><b>${esc(mp(n).name)}</b><p>${esc(r.answers[n].note)}</p></div>`:'').join('')||'—'}`)}`;
-}
-function compare(r,rr){
- const opts=db.runs.filter(p=>p.done&&p.id!==r.id&&p.mode===r.mode);
- if(!opts.length)return empty(t('Za usporedbu završi još jedno mjerenje istim načinom.','Za poređenje završi još jedno merenje na isti način.'));
- const other=opts.find(p=>p.id===target)||opts.find(p=>p.personId===r.personId)||opts[0];
- const pairs=rr.flatMap(({m,s})=>{
-  const b=BF.score(other,m);
-  return !b||s.low||b.low?[]:[{m,s,b,sim:BF.similarity(s,b)}];
- }).sort((a,b)=>a.sim-b.sim);
- return box(`${field(t('Usporedi s','Uporedi sa'),select('target',opts.map((p,i)=>[p.id,(i+1)+' · '+labelRun(p)]),other.id))}
- ${pairs.length?`<div class="soft"><span class="num">${fmt(BF.avg(pairs.map(p=>p.sim)))}</span><br>${t('Prosječna fuzzy sličnost','Prosečna fuzzy sličnost')} · ${pairs.length} obrazaca</div>
- <p>${t('Prvi stupac prikazuje otvoreni profil, drugi odabrani profil. Brojevi uz polove su Bayesove procjene. Izostavljeni su stari rangovi i intervjui s manje od tri markera.','Prva kolona prikazuje otvoreni profil, druga izabrani profil. Brojevi uz polove su Bajesove procene. Izostavljeni su stari rangovi i intervjui sa manje od tri markera.')}</p>
- ${pairs.map(({m,s,b,sim})=>`<div class="stack tight inset"><div class="spread"><strong>${esc(m.name)}</strong>${tag(fmt(sim))}</div>${track(sim)}<div class="two">${[s,b].map((x,i)=>`<div><strong>${esc(name(i?other:r))} · ${esc(ctx(i?other:r))}</strong><p class="small">${x.poles.map((p,j)=>esc(m.poles[j].name)+' '+pct(p.mean)).join(' · ')}</p></div>`).join('')}</div></div>`).join('')}`:empty(t('Nema usporedivih odgovora.','Nema uporedivih odgovora.'))}`);
-}
-function report(r){
- return MPData.pack(r,person(r.personId),bank().m,exportOpts.notes,exportOpts.sensitive);
-}
-function exportPage(r){
- const data=report(r);
- return box(`<h2>Izvoz profila</h2><p>${t('Izvoz sadrži ime i kontekst. Provjeri slobodan tekst prije dijeljenja. Povijest drugih mjerenja ostaje na uređaju.','Izvoz sadrži ime i kontekst. Proveri slobodan tekst pre deljenja. Istorija drugih merenja ostaje na uređaju.')}</p>
- ${check('showNotes',t('Uključi bilješke','Uključi beleške'),exportOpts.notes)}
- ${check('showSensitive',t('Uključi osjetljive obrasce 50–56','Uključi osetljive obrasce 50–56'),exportOpts.sensitive)}
- ${data?`<div class="soft">${t('Broj obrazaca za izvoz','Broj obrazaca za izvoz')} · ${data.prijenos.runs[0].scope.length}</div><div class="actions">${btn('JSON','json','','btn primary','save')}${btn('CSV','csv','','btn','save')}${btn(t('Ispis / PDF','Štampa / PDF'),'print')}</div>`:warn(t('Svi su obrasci izostavljeni.','Svi obrasci su izostavljeni.'))}`);
-}
-function result(){
- const r=run(),rr=rows(r);
- const tabs={overview:'Pregled',all:'Svi obrasci',compare:t('Usporedba','Poređenje'),export:'Izvoz'};
- return `<div class="spread">${back('home',t('Početna','Početna'))}<div class="actions">${btn(t('Ponovi','Ponovi'),'again','','btn','plus')}${btn(t('Obriši','Obriši'),'remove',rid,'btn danger')}</div></div>
- ${box(`<div class="spread"><div class="stack tight"><div class="eyebrow">${modes()[r.mode]}</div><h2>${esc(name(r))} · ${esc(ctx(r))}</h2><div class="meta">${esc(r.date)} · ${t('Bodovani obrasci','Bodovani obrasci')} · ${rr.length}</div></div>${symbol(r.mode)}</div>`)}
- <div class="tabs">${Object.entries(tabs).map(([k,v])=>`<button class="${tab===k?'on':''}" ${A('tab',k)}>${v}</button>`).join('')}</div>
- ${tab==='all'?allResults(r):tab==='compare'?compare(r,rr):tab==='export'?exportPage(r):overview(r,rr)}`;
-}
-function detailPage(){
- const m=mp(detail),r=run(),s=BF.score(r,m),a=r.answers[m.n];
- let body='';
- if(s){
-  const h=BF.history(r,m,db.runs);
-  const prev=db.runs.slice(db.runs.indexOf(r)+1);
-  const pooled=BF.score(r,m,prev);
-  body=`${box(`<div class="spread"><h2>${esc(leader(m,s))}</h2><span class="num score">BF ${pct(s.bf)}</span></div>${track(s.bf)}<p>${expBF()}</p>${caution(s)?warn(caution(s)+t('. Rezultat služi samo za opis.','. Rezultat služi samo za opis.')):''}
-  ${metrics(s,h)}<small>${t('Druga mjerenja u istom kontekstu','Druga merenja u istom kontekstu')} · ${h.same} &nbsp; / &nbsp; ${t('Drugi konteksti','Drugi konteksti')} · ${h.other}</small>
-  ${btn(t('Kako čitati pokazatelje','Kako čitati pokazatelje'),'learn','','link','lab')}`)}
-  ${box(`<h2>${t('Procjene i pripadnosti','Procene i pripadnosti')}</h2><p>${t('Crta označava Bayesovu sredinu, a obojeni pojas središnji 95 % interval vjerodostojnosti. Pet stupaca prikazuje očekivane fuzzy pripadnosti od 0 do 1.','Linija označava Bajesovu sredinu, a obojeni pojas centralni 95 % interval verodostojnosti. Pet traka prikazuje očekivane fuzzy pripadnosti od 0 do 1.')}</p>
-  ${m.type==='bi'&&r.mode!=='int'?`<small>${t('Odabir','Izbor')} · ${['A','Više A','A = B','Više B','B'][a.x[0]]}${r.mode==='deep'?' · A '+a.x[1]+'/4 · B '+a.x[2]+'/4':''}</small>`:''}
-  <div class="two">${s.poles.map((p,i)=>poleView(m.poles[i].name,p,r.mode==='int'?'Markeri · '+a.x[i]+' / '+s.count:m.type==='multi'?t('Ocjene','Ocene')+' · '+BF.series(r,m)[i].join(' / '):'')).join('')}</div>
-  ${s.poles.some(p=>p.approx)?warn(t('Za vrlo velik unos koristi se približan izračun.','Za veoma veliki unos koristi se približan proračun.')):''}`)}
-  ${pooled.used>1?box(`<h2>${t('Zajednička procjena','Zajednička procena')}</h2><p>${t('Ovaj dodatni izračun povezuje trenutačne odgovore s najviše četiri prethodna unosa za istu osobu, kontekst i način. Pretpostavlja stabilnu sklonost i neovisne odgovore. Ponavljanje može podcijeniti nesigurnost.','Ovaj dodatni proračun povezuje trenutne odgovore sa najviše četiri prethodna unosa za istu osobu, kontekst i način. Pretpostavlja stabilnu sklonost i nezavisne odgovore. Ponavljanje može da potceni nesigurnost.')}</p><div class="soft">${pooled.used} × · ${esc(leader(m,pooled))} · BF ${pct(pooled.bf)} · U ${pct(pooled.U)}</div><div class="two">${pooled.poles.map((p,i)=>poleView(m.poles[i].name,p)).join('')}</div>`):''}`;
- }else body=box(a?.legacy?t('Stari rang','Stari rang')+' · '+a.legacy.filter(v=>v!==null).map(i=>esc(m.poles[i].name)).join(' → '):a?.skip?'Preskočeno':a?.vals?.map(esc).join(' · ')||'Bez rezultata');
- return `${back('result',t('Natrag na profil','Nazad na profil'))}<div class="stack tight"><span class="eyebrow">${detail} / ${m.catName} · ${esc(ctx(r))}</span><h2>${esc(m.name)}</h2><p>${esc(m.opis)}</p></div>
- ${m.sens?warn(t('Osjetljiv obrazac. Ne dijeli bez pristanka osobe.','Osetljiv obrazac. Ne deli bez pristanka osobe.')):''}
- ${body}${a?.note?box(`<p>${esc(a.note)}</p>`):''}${info(m,true)}`;
-}
-function categoryBar(){return `<div class="actions">${[['','Sve'],...cats()].map(([k,v])=>btn(v,'cat',k,'pill '+(cat===k?'selected':''))).join('')}</div>`}
-function info(m,full=false){
- return `<details class="card"><summary>${full?t('Pitanja i tvrdnje','Pitanja i tvrdnje'):m.n+' · '+esc(m.name)}</summary><div class="stack"><p>${esc(m.opis)}</p><strong>${esc(m.q)}</strong>
- ${m.poles.map((p,i)=>`<div class="stack tight inset"><h3>${esc(p.name)}</h3><div>${esc(p.st)}</div>${(m.type==='bi'?[m.extra[0][i]]:m.extra[i]).map(x=>`<div>${esc(x)}</div>`).join('')}<small>Markeri · ${esc(p.mk)}</small><small>${t('Razgovor','Razgovor')} · ${esc(p.inf)}</small></div>`).join('')}</div></details>`;
-}
-function found(){
- const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
- return bank().m.filter(m=>(!cat||cat===m.cat)&&[m.n,m.en,...[MPBank.hr,MPBank.sr].flatMap(b=>{const x=b.m[m.n-1];return [x.name,...x.poles.map(p=>p.name)]})].some(x=>fold(String(x)).includes(fold(query.trim())))).map(m=>info(m)).join('')||empty(t('Nema rezultata.','Nema rezultata.'));
+function profiles(){
+ let filtered=db.runs.filter(r=>activeTab==='all'||(activeTab==='done')===r.done)
+ return head('Moji profili',T('Otvori izvještaj ili nastavi gdje si stao.','Otvori izveštaj ili nastavi gde si stao.'),btn('setup:quick',T('Nova procjena','Nova procena'),'primary','plus'))+
+ '<div class="row tabs">'+['all','unfinished','done'].map((k,i)=>btn('tab:'+k,['Sve',T('U tijeku','U toku'),'Završeno'][i],k===activeTab?'active':'text')).join('')+btn('settings',T('Uvoz i izvoz','Uvoz i izvoz'),'text','download')+'</div>'+
+ (filtered.length?filtered.map(r=>'<section class="panel row spread"><div class="row">'+tag(r.mode)+'<div><b>'+esc(r.person)+' · '+esc(context(r))+'</b><small>'+name(r.mode)+' · '+date(r)+(r.old?' · Arhiva 2.1'+(!r.old.done?' · '+T('nedovršeno','nedovršeno'):''):!r.done?' · '+(r.i+1)+' / '+E.limit(r):'')+'</small></div></div><div class="row">'+btn('open:'+r.id,r.done||r.old?'Otvori':'Nastavi')+ib('delete:'+r.id,'trash','Izbriši')+'</div></section>').join(''):block(T('Nema procjena u ovom prikazu','Nema procena u ovom prikazu'),'<p>'+T('Ovdje će se pojaviti tvoje procjene. Postojeće rezultate možeš uvesti iz JSON kopije.','Ovde će se pojaviti tvoje procene. Postojeće rezultate možeš uvesti iz JSON kopije.')+'</p>'+btn('import','Uvezi JSON')))+plansView()
 }
 function catalog(){
- return `${field(t('Pretraži 60 obrazaca','Pretraži 60 obrazaca'),inp('query',query,t('Naziv, pol ili broj','Naziv, pol ili broj'),'search'))}${categoryBar()}<div id="found" class="stack tight">${found()}</div>`;
+ return head('Katalog metaprograma',T('70 obrazaca · Opisi, primjeri i pitanja za razgovor','70 obrazaca · Opisi, primeri i pitanja za razgovor'))+
+ '<div class="grid filters"><input type="search" id="search" placeholder="'+T('Pretraži katalog','Pretraži katalog')+'" value="'+esc(query)+'"><select id="category">'+opt('',category,'Sve kategorije')+[...new Set(cat().map(m=>m.cat))].map(k=>opt(k,category,cat().find(m=>m.cat===k).catName)).join('')+'</select></div><div class="grid" id="matches">'+matches()+'</div>'
 }
-function people(){
- return `<div class="spread"><h2>${t('Profili osoba','Profili osoba')}</h2>${btn('Nova osoba','edit','','btn primary','plus')}</div>
- ${db.people.map(p=>`<button ${A('person',p.id)} class="item">${symbol('people')}<div class="grow"><h3>${esc(p.name)}</h3><div class="meta">${esc(p.role)} · ${t('Mjerenja','Merenja')} ${db.runs.filter(r=>r.personId===p.id).length}</div></div>${icon('next')}</button>`).join('')||empty(t('Dodaj osobu ili započni mjerenje.','Dodaj osobu ili započni merenje.'))}`;
+const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
+function matches(){
+ return cat().filter(m=>(!category||m.cat===category)&&clean([m.n,m.name,m.opis,...m.poles.map(p=>p.name)].join(' ')).includes(clean(query))).map(m=>btn('detail:'+m.n,'<small>'+m.catName+' · '+m.n+'</small><strong>'+esc(m.name)+'</strong><span>'+esc(m.opis)+'</span>','panel entry')).join('')||'<p>Nema rezultata.</p>'
 }
-let editor;
-function edit(){
- return box(`${field(t('Ime ili nadimak','Ime ili nadimak'),inp('pName',editor.name))}${field('Uloga',inp('pRole',editor.role))}${field(t('Bilješka','Beleška'),area('pNote',editor.note))}
- <div class="spread">${back('people')}${btn(t('Spremi','Sačuvaj'),'storePerson','','btn primary')}</div>`);
+function detail(n){
+ let m=M(n)
+ pop(esc(m.name),'<p>'+esc(m.opis)+'</p><div class="notice">'+esc(m.q)+'</div>'+m.poles.map(p=>'<div class="line"><b>'+esc(p.name)+'</b><p>'+esc(p.st)+'</p><small>'+T('Jezični tragovi','Jezički tragovi')+' · '+esc(p.mk)+'</small><small>'+T('Primjer','Primer')+' · '+esc(p.inf)+'</small></div>').join('')+'<small>'+(n<=60?'Metaprofil 2.1.1 · ':'')+((m.src||sources[n])?'NLP Master, IN · str. '+(m.src||sources[n]):'')+'</small>')
 }
-function personPage(){
- const p=person(pid);
- return `${back('people','Osobe')}${box(`<h2>${esc(p.name)}</h2><p>${esc(p.role)}</p><p>${esc(p.note)}</p><div class="actions">${btn(t('Novo mjerenje','Novo merenje'),'startPerson','','btn primary','plus')}${btn(t('Uredi','Izmeni'),'edit',pid)}${btn(t('Obriši osobu','Obriši osobu'),'delPerson',pid,'btn danger')}</div>`)}
- ${db.runs.filter(r=>r.personId===pid).map(listRow).join('')||empty(t('Još nema mjerenja.','Još nema merenja.'))}`;
+const track=x=>'<div class="track"><i style="width:'+pct(x)+'"></i></div>'
+const measure=r=>r.old?'old'+r.mode:r.mode==='int'?'interview':r.mode==='nav'?'nav':'self'
+const equals=(a,b)=>BF.norm(a.person)===BF.norm(b.person)
+const sameCtx=(a,b)=>a.c!=null&&a.c<10&&b.c!=null&&b.c<10?a.c===b.c:BF.norm(a.ctx)===BF.norm(b.ctx)
+const rows=r=>E.rows(r,db.lang)
+const high=p=>p.mu[3]+p.mu[4]
+function radar(items){
+ let n=items.length
+ if(n<3)return ''
+ function poly(a){return a.map((v,i)=>[150+88*v*Math.sin(i*2*Math.PI/n),115-88*v*Math.cos(i*2*Math.PI/n)].join(',')).join(' ')}
+ return '<svg class="chart" viewBox="0 0 300 234" role="img" aria-label="Radar">'+[1,.75,.5,.25].map(x=>'<polygon fill="none" stroke="var(--stroke)" points="'+poly(items.map(()=>x))+'"/>').join('')+'<polygon fill="#9455eb4a" stroke="var(--accent)" stroke-width="2" points="'+poly(items.map(s=>s.I))+'"/>'+items.map((s,i)=>'<text fill="currentColor" text-anchor="middle" font-size="12" x="'+(150+110*Math.sin(i*2*Math.PI/n))+'" y="'+(119-108*Math.cos(i*2*Math.PI/n))+'">'+(i+1)+'</text>').join('')+'</svg>'
 }
-// Relative posterior density on the 0–1 scale for the first pole in the simulator.
-function plot(m,s,x){
- const p=s.poles[0],isInt=labMode==='int';
- const observations=isInt?[]:BF.series({mode:labMode,answers:{35:{x}}},m)[0];
- const density=Array.from({length:301},(_,i)=>{
-  const v=i/300;
-  if(isInt)return Math.pow(v,x[0])*Math.pow(1-v,x[1]);
-  if(!i||i===300)return 0;
-  const theta=Math.log(v/(1-v));
-  return BF.weight(theta,observations)/(v*(1-v));
- });
- const peak=Math.max(...density),px=v=>30+540*v;
- const path=density.map((y,i)=>(i?'L':'M')+px(i/300).toFixed(2)+' '+(158-136*y/peak).toFixed(2)).join(' ');
- const label=t('Raspodjela za pol „Prema”','Raspodela za pol „Prema”');
- return `<div class="stack tight inset"><div class="spread"><strong>${label}</strong>${tag('95 % · '+pct(p.lo)+' – '+pct(p.hi))}</div>
- <svg role="img" aria-label="${label} · ${pct(p.mean)}" viewBox="0 0 600 195" style="width:100%;max-height:300px">
- <rect x="${px(p.lo)}" y="12" width="${540*(p.hi-p.lo)}" height="146" fill="#cfeae0"/>
- ${[0,.25,.5,.75,1].map((v,i)=>`<path d="M${px(v)} 12V158" stroke="#afc7c1" stroke-dasharray="3 5"/><text x="${px(v)}" y="186" font-size="18" text-anchor="middle" fill="#36575a">${v*100}</text>`).join('')}
- <path d="${path} L570 158H30Z" fill="#208574" fill-opacity=".19"/>
- <path d="${path}" fill="none" stroke="#00675e" stroke-width="3"/>
- <path d="M${px(p.mean)} 9V158" stroke="#b65a25" stroke-width="2.8"/>
- <circle cx="${px(p.mean)}" cy="10" r="5" fill="#b65a25"/>
- <path d="M30 158H570" stroke="#36575a"/></svg>
- <small>${t('Zelena krivulja prikazuje relativnu gustoću. Obojeni pojas obuhvaća 95 % raspodjele, a narančasta crta označava sredinu.','Zelena kriva prikazuje relativnu gustinu. Obojeni pojas obuhvata 95 % raspodele, a narandžasta linija označava srednju vrednost.')}</small></div>`;
+function overview(list){
+ let a=list.slice(0,7)
+ if(a.length<3)return ''
+ return '<div class="figures panel"><div><h3>'+T('Intenzitet vodećih orijentacija','Intenzitet vodećih orijentacija')+'</h3>'+radar(a)+'</div><div>'+a.map((s,i)=>'<small>'+(i+1)+'. '+esc(s.m.name)+' · '+pct(s.I)+'</small>'+track(s.I)).join('')+'</div></div>'
 }
-function simulation(){
- const m=mp(35),x=labMode==='int'?markers.slice():labMode==='quick'?[4-lab[0]]:[4-lab[0],lab[1],4-lab[2]];
- const s=BF.score({mode:labMode,answers:{35:{x}}},m);
- if(!s)return warn(t('Dodaj barem jedan marker.','Dodaj bar jedan marker.'));
- return `<div class="spread"><h2>${leader(m,s)}</h2><span class="num score">BF ${pct(s.bf)}</span></div>${caution(s)?warn(caution(s)):''}${metrics(s)}${plot(m,s,x)}<div class="two">${s.poles.map((p,i)=>poleView(m.poles[i].name,p)).join('')}</div>`;
+function distribution(p){
+ if(!p.bins)return ''
+ return '<svg width="100%" height="110" viewBox="0 0 310 94" role="img" aria-label="Posterior i fuzzy funkcije">'+p.bins.map((v,i)=>{let h=65*v/Math.max(...p.bins);return '<rect x="'+(10+i*14)+'" width="12" y="'+(73-h)+'" height="'+h+'" fill="#9962ed88"/>'}).join('')+
+ ['#aa77ee','#517cd5','#ba55bd','#8053df','#ab476d'].map((c,i)=>'<polyline points="'+(i?16+i*70-70+',73 ':'')+(16+i*70)+',7 '+(i<4?86+i*70+',73':'')+'" fill="none" stroke="'+c+'" stroke-width="1.5"/>').join('')+
+ '<text x="12" y="90" font-size="11" fill="currentColor">0</text><text x="145" y="90" font-size="11" fill="currentColor">50</text><text x="282" y="90" font-size="11" fill="currentColor">100</text></svg>'
 }
-let markers=[3,1];
-function modelLab(){
- const isInt=labMode==='int',values=isInt?markers:labMode==='quick'?lab.slice(0,1):lab;
- const labels=isInt?['Prema','Od']:[t('Odabir u korist pola „Prema”','Izbor u korist pola „Prema”'),t('Slaganje s tvrdnjom „Prema”','Slaganje sa tvrdnjom „Prema”'),t('Obrnuta ocjena tvrdnje „Od”','Obrnuta ocena tvrdnje „Od”')];
- return `${labFrom?back('detail',t('Natrag na rezultat','Nazad na rezultat'),detail):''}
- ${box(`<div class="eyebrow">35 / ${mp(35).name}</div><h2>Isprobaj model</h2>
- <p>${t('Primjer se ne sprema. Usporedi jednu ocjenu s trima jednakim ocjenama pa promijeni samo jednu. Prati kako se mijenjaju intervali.','Primer se ne čuva. Uporedi jednu ocenu sa tri jednake ocene pa promeni samo jednu. Prati kako se menjaju intervali.')}</p>
- <div class="actions">${Object.entries(modes()).map(([k,v])=>btn(v,'labMode',k,'pill '+(labMode===k?'selected':''))).join('')}</div>
- ${isInt?`<div class="actions">${btn('3 : 1','example','3')+btn('30 : 10','example','30')}</div>`:`<small>${t('Sve su ocjene već usmjerene prema prvom polu. Nula znači „Od”, a 4 znači „Prema”.','Sve ocene su već usmerene prema prvom polu. Nula znači „Od”, a 4 znači „Prema”.')}</small>`}
- ${values.map((v,i)=>`<label class="stack tight"><span class="spread">${labels[i]}<b id="out${i}">${v}</b></span><input id="lab${i}" type="range" min="0" max="${isInt?50:4}" value="${v}" step="1"></label>`).join('')}
- <div id="sim" class="stack" aria-live="polite">${simulation()}</div>`)}
- ${box(`<h2>${t('Kako čitati rezultate','Kako čitati rezultate')}</h2><p>${expBF()}</p>
- <p>${t('Obojeni pojas obuhvaća središnjih 95 % posteriorne raspodjele za jedan pol. Širi pojas znači veću nesigurnost. Pet traka pokazuje koliko se raspodjela preklapa sa svakom fuzzy razinom.','Obojeni pojas obuhvata centralnih 95 % posteriorne raspodele za jedan pol. Širi pojas znači veću nesigurnost. Pet traka prikazuje koliko se raspodela preklapa sa svakim fuzzy nivoom.')}</p>
- <p>${t('D je razlika dviju vodećih Bayesovih sredina, I je najveća sredina, B omjer druge i prve, H normirana entropija, U standardna devijacija razlike. C je prosječna sličnost ponavljanja, a F prosječna razlika prema drugim kontekstima. Crtica označuje nedostupne podatke.','D je razlika dve vodeće Bajesove sredine, I je najveća sredina, B odnos druge i prve, H normalizovana entropija, U standardna devijacija razlike. C je prosečna sličnost ponavljanja, a F prosečna razlika u odnosu na druge kontekste. Crtica označava nedostupne podatke.')}</p>
- <p>${t('C i F koriste završena mjerenja iste osobe i istog načina. Sličnost računamo kao zbroj manjih sredina po polu podijeljen zbrojem većih. Svaki drugi kontekst ima jednaku težinu.','C i F koriste merenja iste osobe i istog načina. Sličnost računamo kao zbir manjih sredina po polu podeljen zbirom većih. Svaki drugi kontekst ima jednaku težinu.')}</p>
- <h3>${t('Brza i dubinska samoprocjena','Brza i dubinska samoprocena')}</h3>
- <p>${t('Ordinalni logistički model koristi početnu normalnu raspodjelu sa sredinom 0 i standardnom devijacijom 1,35. Pragovi su −1,5, −0,5, 0,5 i 1,5, a skala je 0,68. Kod para je drugi pol suprotan prvom. Kod više polova svaki se procjenjuje zasebno.','Ordinalni logistički model koristi početnu normalnu raspodelu sa sredinom 0 i standardnom devijacijom 1,35. Pragovi su −1,5, −0,5, 0,5 i 1,5, a skala je 0,68. Kod para je drugi pol suprotan prvom. Kod više polova svaki se procenjuje zasebno.')}</p>
- <h3>Intervju</h3><p>${t('Dirichletov model dodaje jedan virtualni marker po polu. Više ponavljanja iste izjave može dati neopravdano uske intervale.','Dirihleov model dodaje jedan virtuelni marker po polu. Više ponavljanja iste izjave može dati neopravdano uske intervale.')}</p>
- <h3>Bayes + Fuzzy</h3><p>${t('Integriramo pet trokutastih funkcija pripadnosti po posteriornoj raspodjeli svakog pola. Mamdanijeva pravila koriste minimum, maksimum i težište. Prijedlozi traže D iznad 25, u intervjuu barem tri markera i u dubinskoj procjeni raspon usklađenih ocjena manji od tri.','Integrišemo pet trougaonih funkcija pripadnosti po posteriornoj raspodeli svakog pola. Mamdanijeva pravila koriste minimum, maksimum i težište. Predlozi zahtevaju D iznad 25, u intervjuu bar tri markera i u dubinskoj proceni raspon usklađenih ocena manji od tri.')}</p>
- ${warn(disclaimer()+' '+t('Parametri i pragovi su radne pretpostavke.','Parametri i pragovi su radne pretpostavke.'))}`)}`;
+function trajectory(r,s,j){
+ let history=db.runs.filter(t=>t.done&&measure(t)===measure(r)&&equals(r,t)&&t.scope.includes(s.m.n)).map(t=>({r:t,p:E.rows({...t,scope:[s.m.n]},db.lang)[0]?.poles[j]})).filter(x=>x.p).sort((a,b)=>Date.parse(a.r.date)-Date.parse(b.r.date))
+ if(history.length<2)return ''
+ let groups=[]
+ history.forEach(x=>{let group=groups.find(g=>sameCtx(g[0].r,x.r));if(group)group.push(x);else groups.push([x])})
+ let same=history.filter(x=>sameCtx(x.r,r)),other=groups.filter(g=>!sameCtx(g[0].r,r))
+ let pool=measure(r)==='self'&&other.length?E.pooled(groups.map(g=>g.flatMap(x=>E.values(x.r,s.m.n,j))),groups.findIndex(g=>sameCtx(g[0].r,r))):null
+ let stats=[]
+ if(same.length>1){
+ let sims=same.filter(x=>x.r!==r).map(x=>Math.min(x.p.mean,s.poles[j].mean)/Math.max(x.p.mean,s.poles[j].mean))
+ stats.push('C '+pct(BF.avg(sims)),'S '+pct(1-BF.avg(same.slice(1).map((x,i)=>Math.abs(x.p.mean-same[i].p.mean)))))
+ }
+ if(other.length)stats.push('F '+pct(BF.avg(other.map(g=>Math.abs(BF.avg(g.map(x=>x.p.mean))-BF.avg(same.map(x=>x.p.mean)))))))
+ return '<small>'+stats.join(' · ')+(pool!=null?' · '+T('Hijerarhijska procjena','Hijerarhijska procena')+' '+pct(pool):'')+'</small><details><summary>'+T('Kretanje kroz vrijeme','Kretanje kroz vreme')+'</summary>'+history.map(x=>'<small>'+date(x.r)+' · '+esc(context(x.r))+' · '+pct(x.p.mean)+'</small>'+track(x.p.mean)).join('')+'</details>'
+}
+function interpret(s,r){
+ const names=s.poles.flatMap((p,i)=>p&&high(p)>=.5?[esc(s.m.poles[i].name)]:[])
+ let text=s.disagree?T('Odgovori se znatno razlikuju. Razmisli u kojim situacijama vrijedi svaki odgovor.','Odgovori se znatno razlikuju. Razmisli u kojim situacijama važi svaki odgovor.'):s.low?T('Malo opažanja. Prikupi još primjera.','Malo zapažanja. Prikupi još primera.'):names.length>1?T('Istodobno izraženo','Istovremeno izraženo')+' · '+names.join(', '):names.length?T('Izražen obrazac','Izražen obrazac')+' · '+names[0]:T('Nema jasno izraženog obrasca.','Nema jasno izraženog obrasca.')
+ if(s.D==null)text+=' '+T('Dio odgovora nedostaje.','Deo odgovora nedostaje.')
+ let tips=s.poles.flatMap((p,j)=>p&&high(p)>=.5&&coaching[s.m.n]?.[j]&&!s.disagree&&!r.old?[T(...coaching[s.m.n][j])]:[])
+ if(s.m.n===35&&s.poles.every(p=>p&&p.mu[0]+p.mu[1]>.5))text=T('Oba su motiva slabije izražena. Koji bi drugi razlog potaknuo tvoj prvi korak?','Oba motiva su slabije izražena. Koji bi drugi razlog pokrenuo tvoj prvi korak?')
+ return '<p>'+text+'</p>'+tips.map(t=>'<p>'+t+'</p>').join('')
+}
+function rowView(s,r,i){
+ let m=s.m
+ return '<details class="panel result" '+(i<2?'open':'')+'><summary>'+esc(m.name)+'<small>'+esc(m.opis)+'</small></summary>'+interpret(s,r)+s.poles.map((p,j)=>{
+ let pole=m.poles[j]
+ if(!p)return '<small>'+esc(pole.name)+' · —</small>'
+ return '<div class="row spread"><b>'+esc(pole.name)+'</b><b class="purple">'+pct(p.mean)+'</b></div>'+track(p.mean)+
+ (level?'<small>'+esc(pole.st)+'</small><small>95% '+T('vjerodostojni interval','interval verodostojnosti')+' · '+pct(p.lo)+' – '+pct(p.hi)+' · Fuzzy '+pct(p.bf)+'</small>'+trajectory(r,s,j):'')+
+ (level===2?'<div class="expert">'+distribution(p)+'<div class="heat">'+p.mu.map((v,k)=>'<span style="background:rgba(146,89,235,'+(.08+.48*v)+')">'+['−−','−','≈','+','++'][k]+'<b>'+pct(v)+'</b></span>').join('')+'</div><small>'+p.variance.toFixed(5)+' (σ²)'+(p.count?' · n = '+p.count:'')+'</small></div>':'')
+ }).join('')+
+ (level===2?'<p>'+['I','D','B','H','U'].map(k=>k+' '+pct(s[k])).join(' · ')+'</p>':'')+
+ (level&&s.next!=null?'<div class="notice">'+T('Isprobaj i drugi pristup','Isprobaj i drugi pristup')+' · '+esc(m.poles[s.next].st)+'</div>':'')+
+ btn('detail:'+m.n,'Opis i '+T('primjeri','primeri'),'text','book')+'</details>'
+}
+function navAnswer(r,i){
+ const [n,,type]=navigatorItems[i],a=r.a[i],m=M(n)
+ if(a==null)return '—'
+ if(type==='text')return a
+ if(type==='rank')return a.map((v,j)=>j+1+'. '+v).join('\n')
+ if(type==='timeline')return 'Prošlost '+a[0]+' · Sada 0 · Budućnost '+a[1]
+ if(type==='ten'||type==='rate')return a.map((v,j)=>m.poles[j].name+' '+v+'/'+(type==='rate'?4:10)).join(' · ')
+ return m.poles[a].name
+}
+function notes(r){
+ if(r.mode==='nav')return block('Navigator',navigatorItems.map(([n,q],i)=>'<div class="line"><small>'+(i+1)+' · '+esc(M(n).name)+'</small><b>'+esc(L(q))+'</b><p class="reading">'+esc(navAnswer(r,i))+'</p></div>').join(''))
+ let out=r.scope.map(n=>{
+ let a=r.old?r.old.answers[n]:r.a[n]
+ let t=[a?.note,a?.vals?.join(' · '),a?.legacy?.filter(x=>x!=null).map(i=>M(n).poles[i].name).join(' / ')].filter(Boolean).join('\n')
+ return t?'<b>'+esc(M(n).name)+'</b><p class="reading">'+esc(t)+'</p>':''
+ }).join('')
+ if(r.old?.note)out+='<p class="reading">'+esc(r.old.note)+'</p>';return out?block(L('Bilješke'),out):''
+}
+function resultView(){
+ let r=run(),list=rows(r),rules=measure(r)==='self'?E.combo(list,db.lang):[]
+ let intro=r.old?T('Arhiva · izvorni model 2.1. Stara mjerenja ostaju odvojena.','Arhiva · izvorni model 2.1. Stara merenja ostaju odvojena.'):r.mode==='nav'?T('Odgovori i prioriteti ostaju u izvornoj skali.','Odgovori i prioriteti ostaju na izvornoj skali.'):r.mode==='int'?T('Procijenjeni udjeli zabilježenih obrazaca u razgovoru.','Procenjeni udeli zabeleženih obrazaca u razgovoru.'):T('Postoci su procjene intenziteta u odabranom kontekstu. Svaka se orijentacija procjenjuje zasebno.','Procenti su procene intenziteta u izabranom kontekstu. Svaka orijentacija se procenjuje zasebno.')
+ return head(esc(r.person)+' · '+esc(context(r)),name(r.mode)+' · '+date(r),'<div class="row">'+(list.length?btn('pair:'+id,T('Usporedi','Uporedi'),'soft','compare'):'')+btn('export','Izvoz','primary','download')+'</div>')+
+ (list.length?'<div class="tabs row">'+T(['Osnovno','Napredno','Ekspertno'],['Osnovno','Napredno','Ekspertski']).map((v,i)=>btn('level:'+i,v,level===i?'active':'text')).join('')+btn('method','Metoda','text','help')+btn('expand',T('Otvori sve','Otvori sve'),'text')+'</div>':'')+
+ '<div class="notice">'+intro+' '+T('Za osobnu refleksiju. Ne služi dijagnostici.','Za ličnu refleksiju. Ne služi dijagnostici.')+'</div>'+
+ overview(list)+(rules.length?block(T('Kombinacije obrazaca','Kombinacije obrazaca'),rules.map(o=>'<div class="line"><b>'+esc(o.title)+' · '+pct(o.strength)+'</b><small>'+o.ids.map(n=>esc(M(Math.abs(n)).poles[n>0?0:1].name)).join(' + ')+'</small><p>'+esc(o.tip)+'</p></div>').join('')):'')+
+ (measure(r)==='self'&&list.some(s=>s.poles.some(p=>p?.count===1))?'<small>'+T('Pojedine procjene temelje se na samo jednom odgovoru. U naprednom prikazu pogledaj raspon nesigurnosti.','Pojedine procene se zasnivaju na samo jednom odgovoru. U naprednom prikazu pogledaj raspon nesigurnosti.')+'</small>':'')+list.map((s,i)=>rowView(s,r,i)).join('')+notes(r)+
+ (list.length?block(T('Osobni cilj','Lični cilj'),goalForm(r,list)): '')+plansView(r.id)
+}
+function goalForm(r,list){
+ let choices=list.flatMap(s=>s.poles.flatMap((p,j)=>p?[opt(s.m.n+'-'+j,selected,s.m.name+' · '+s.m.poles[j].name+' ('+pct(p.mean)+')')]:[])).join('')
+ return '<div class="stack noprint"><label>Obrazac<select id="aim">'+choices+'</select></label><div class="cols"><label>'+T('Željeni intenzitet (%)','Željeni intenzitet (%)')+'<input type="number" min="0" max="100" step="1" value="70" id="target"></label><label>'+T('Datum provjere','Datum provere')+'<input type="date" id="due"></label></div><textarea maxlength="1200" id="plan" placeholder="'+T('Koji konkretan korak želiš isprobati?','Koji konkretan korak želiš da isprobaš?')+'"></textarea>'+btn('plan:'+r.id,T('Spremi plan','Sačuvaj plan'),'primary')+'</div>'
+}
+function plansView(key){
+ let all=db.plans.filter(p=>!key||p.from===key)
+ if(!all.length)return ''
+ return block(T('Planovi razvoja','Planovi razvoja'),all.map(p=>{
+ let r=get(p.from),[n,j]=p.aim.split('-').map(Number)
+ let history=db.runs.filter(x=>x.done&&equals(r,x)&&sameCtx(r,x)&&measure(x)===measure(r)&&Date.parse(x.date)>=Date.parse(r.date)&&x.scope.includes(n)).map(x=>[x,rows({...x,scope:[n]})[0]?.poles[j]]).filter(x=>x[1]).sort((a,b)=>Date.parse(a[0].date)-Date.parse(b[0].date))
+ return '<div class="line"><div class="row spread"><b>'+esc(r.person)+' · '+esc(M(n).poles[j].name)+' · '+p.target+'%</b>'+ib('remove:'+p.id,'trash','Izbriši')+'</div><small>'+esc(context(r))+' · '+esc(p.due)+'</small><p class="reading">'+esc(p.note)+'</p>'+history.map(([x,v])=>'<small>'+date(x)+' · '+pct(v.mean)+' · Δ '+Math.round(v.mean*100-p.target)+' p.b.</small>'+track(v.mean)).join('')+btn('repeat:'+p.from,T('Ponovi procjenu','Ponovi procenu'))+'</div>'
+ }).join(''))
+}
+function compareView(){
+ let all=db.runs.filter(r=>r.done&&r.mode!=='nav'&&rows(r).length)
+ let a=all.find(r=>r.id===left)||all[0];left=a?.id
+ let others=all.filter(r=>r!==a&&measure(r)===measure(a)&&equals(r,a))
+ let b=others.find(r=>r.id===right)||others[0];right=b?.id
+ let pairs=b?E.compare(rows(a),rows(b)):[]
+ return head(T('Usporedba i preslikavanje','Poređenje i preslikavanje'),T('Usporedi dvije procjene iste osobe. Odaberi izazov i situaciju u kojoj ti je bilo lakše.','Uporedi dve procene iste osobe. Izaberi izazov i situaciju u kojoj ti je bilo lakše.'),btn('setup:quick',T('Nova procjena','Nova procena'),'primary','plus'))+
+ (a?'<section class="panel cols"><label>A · '+T('Početna situacija','Početna situacija')+'<select id="left">'+all.map(r=>opt(r.id,left,label(r))).join('')+'</select></label><label>B · '+T('Uspješna situacija ili drugo mjerenje','Uspešna situacija ili drugo merenje')+'<select id="right">'+others.map(r=>opt(r.id,right,label(r))).join('')+'</select></label></section>':'')+
+ (!pairs.length?block(T('Potrebna su dva usporediva profila','Potrebna su dva uporediva profila'),'<p>'+T('Koristi isti nadimak i barem jedan zajednički obrazac. Intervju i arhivski zapisi uspoređuju se zasebno. Navigator se čita kao opisni zapis.','Koristi isti nadimak i bar jedan zajednički obrazac. Intervju i arhivski zapisi se porede zasebno. Navigator je opisni zapis.')+'</p>'+(a&&!a.old?btn('repeat:'+a.id,T('Ponovi procjenu','Ponovi procenu')):'')):
+ '<div class="notice">'+T('Sličnost profila','Sličnost profila')+' · '+pct(E.summary(pairs))+' · '+pairs.length+' '+T('zajedničkih orijentacija. Razlike su u postotnim bodovima. ± označava jednu približnu standardnu devijaciju razlike.','zajedničkih orijentacija. Razlike su u procentnim poenima. ± označava jednu približnu standardnu devijaciju razlike.')+'</div>'+
+ block(T('Najveće razlike','Najveće razlike'),pairs.map(({m,j,p,q,d,sd},i)=>(i===4?'<details><summary>'+T('Prikaži ostale razlike','Prikaži ostale razlike')+'</summary>':'')+'<div class="line"><div class="row spread"><b>'+esc(m.name)+' · '+esc(m.poles[j].name)+'</b><span>Δ '+(d>0?'+':'')+Math.round(d*100)+' ± '+Math.round(sd*100)+'</span></div><div class="cols"><div>A · '+pct(p.mean)+track(p.mean)+'</div><div>B · '+pct(q.mean)+track(q.mean)+'</div></div>'+btn('transfer:'+m.n+'-'+j+':'+Math.round(q.mean*100),T('Prenesi u plan','Prenesi u plan'),'text','map')+'</div>').join('')+(pairs.length>4?'</details>':''))+block('Preslikavanje','<p>'+T('Što radiš u situaciji B što možeš isprobati u situaciji A? Odaberi jedan korak i dogovori provjeru.','Koji postupak iz situacije B možeš da isprobaš u situaciji A? Izaberi jedan korak i zakaži proveru.')+'</p>'+goalForm(a,rows(a)))+plansView(a.id))
 }
 function settings(){
- return `${box(`<div class="spread"><h2>Metaprofil 2.1.1</h2>${tag('Bayesian–Fuzzy')}</div>
- ${field(t('Jezik sučelja','Jezik interfejsa'),select('language',[['hr','Hrvatski'],['sr','Srpski · latinica']],sr?'sr':'hr'))}
- ${field(t('Zadani opseg','Podrazumevani obim'),select('defaultScope',[['core',t('Jezgra · 14','Jezgro · 14')],['all','Puni profil · 60']],db.defScope))}
- <p>${t('Za instalaciju otvori objavljenu HTTPS stranicu i u izborniku preglednika odaberi instalaciju ili dodavanje na početni zaslon.','Za instalaciju otvori objavljenu HTTPS stranicu i u meniju pregledača izaberi instalaciju ili dodavanje na početni ekran.')}</p>`)}
- ${box(`<h2>${t('Podaci i sigurnosne kopije','Podaci i rezervne kopije')}</h2><div class="actions">${tag('Osobe · '+db.people.length)}${tag(t('Mjerenja','Merenja')+' · '+db.runs.length)}</div>
- <p>${t('Nema prijave ni sinkronizacije. Podaci su dostupni svakome tko koristi ovaj profil preglednika na istoj domeni. Za odvojene podatke koristi zasebne profile preglednika.','Nema prijave ni sinhronizacije. Podaci su dostupni svakome ko koristi ovaj profil pregledača na istom domenu. Za odvojene podatke koristi zasebne profile pregledača.')}</p>
- ${warn(t('Kopija uključuje imena, odgovore i sve bilješke. Čuvaj je na sigurnom. Ne prenosi je u javni repozitorij.','Kopija uključuje imena, odgovore i sve beleške. Čuvaj je na sigurnom. Ne šalji je u javni repozitorijum.'))}
- <div class="actions">${btn(t('Preuzmi sigurnosnu kopiju','Preuzmi rezervnu kopiju'),'backup','','btn primary','save')}
- ${invalid?btn(t('Preuzmi izvornik','Preuzmi original'),'original'):''}</div>
- <hr><h3>${t('Uvezi kopiju ili profil','Uvezi kopiju ili profil')}</h3><p>${t('Podržane verzije 1.2, 2.0 i 2.1. Potpuna kopija zamjenjuje sve zapise nakon potvrde. Pojedinačni profil dodaje osobu i mjerenje.','Podržane verzije 1.2, 2.0 i 2.1. Potpuna kopija zamenjuje sve zapise posle potvrde. Pojedinačni profil dodaje osobu i merenje.')}</p>
- ${field('JSON','<input id="upload" type="file" accept=".json,application/json">')}
- <details><summary>${t('Zalijepi JSON','Nalepi JSON')}</summary>${area('paste')}${btn(t('Provjeri i uvezi','Proveri i uvezi'),'paste')}</details>
- <div class="actions">${!db.runs.length&&!db.people.length?btn(t('Učitaj ogledni profil','Učitaj primer profila'),'demo'):''}${db.people.length?btn(t('Obriši sve iz 2.1','Obriši sve iz 2.1'),'wipe','','btn danger'):''}</div>`)}
- <small>${disclaimer()}</small>`;
+ let available=false
+ try{available=!!(localStorage.getItem(MPData.key)||localStorage.getItem(MPData.oldKey))}catch{}
+ pop(T('Postavke','Podešavanja'),'<div class="stack"><b>Metaprofil 3.0 · '+(location.protocol==='file:'?'HTML':window.reg?.active?T('Dostupno bez mreže','Dostupno bez mreže'):T('Web verzija','Veb verzija'))+'</b>'+
+ btn('install',T('Instaliraj aplikaciju','Instaliraj aplikaciju'),'primary','download')+(window.reg?btn('update',T('Provjeri nadogradnje','Proveri ažuriranja')):'')+
+ '<div class="notice">'+T('Podaci su lokalni i dostupni svima koji koriste isti profil preglednika. Brisanje podataka stranice uklanja lokalne zapise. JSON kopija sadrži i osobne bilješke. Čuvaj je na sigurnom.','Podaci su lokalni i dostupni svima koji koriste isti profil pregledača. Brisanje podataka sajta uklanja lokalne zapise. JSON kopija sadrži i lične beleške. Čuvaj je na sigurnom.')+'</div>'+
+ btn('backup',T('Preuzmi sigurnosnu kopiju','Preuzmi rezervnu kopiju')+' · JSON')+btn('import',T('Uvezi podatke','Uvezi podatke')+' · 1.x / 2.x / 3.0')+(available?btn('legacy',T('Uvezi lokalnu arhivu','Uvezi lokalnu arhivu')):'')+btn('method','Bayesian–Fuzzy · Metoda','text','help')+btn('wipe',T('Izbriši sve zapise verzije 3.0','Izbriši sve zapise verzije 3.0'),'danger','trash')+'</div>')
 }
-function download(file,str,type='application/json'){
- const url=URL.createObjectURL(new Blob([str],{type})),a=document.createElement('a');
- a.href=url;a.download=file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
+function method(){
+ pop('Bayesian–Fuzzy 3.0','<p>'+T('Svaka se orijentacija procjenjuje zasebno ordinalnim logističkim modelom. Neutralni početni prior je N(0, 1,35²). Dodatna pitanja biraju se po očekivanom informacijskom dobitku.','Svaka orijentacija se procenjuje zasebno ordinalnim logističkim modelom. Neutralni početni prior je N(0, 1,35²). Dodatna pitanja biraju se po očekivanoj informacionoj dobiti.')+'</p><p>'+T('Stupci prikazuju posteriornu masu, a linije pet funkcija pripadnosti. Fuzzy vrijednost dobiva se Mamdanijevim pravilima i težištem. Za kombinacije koristimo minimum pripadnosti izraženim obrascima.','Stubovi prikazuju posteriornu masu, a linije pet funkcija pripadnosti. Fuzzy vrednost se dobija Mamdanijevim pravilima i težištem. Za kombinacije koristimo minimum pripadnosti izraženim obrascima.')+'</p><div class="notice">'+T('I · intenzitet, D · razmak vodećih, B · omjer, H · normalizirana entropija, U · standardna devijacija razlike. C · sličnost ponavljanja, S · stabilnost uzastopnih procjena, F · razlike konteksta.','I · intenzitet, D · razmak vodećih, B · odnos, H · normalizovana entropija, U · standardna devijacija razlike. C · sličnost ponavljanja, S · stabilnost uzastopnih procena, F · razlike konteksta.')+'</div><p>'+T('Hijerarhijska procjena povezuje kontekste iste osobe preko zajedničkog prosjeka. Intervju koristi Dirichletov model za broj opažanja.','Hijerarhijska procena povezuje kontekste iste osobe preko zajedničkog proseka. Intervju koristi Dirihleov model za broj zapažanja.')+'</p><small>'+T('Model je eksperimentalan. Nema populacijskih normi ni psihometrijske validacije. Jedan odgovor daje širok interval. Izbjegavaj zaključke o osobnosti ili sposobnosti.','Model je eksperimentalan. Nema populacionih normi ni psihometrijske validacije. Jedan odgovor daje širok interval. Izbegavaj zaključke o ličnosti ili sposobnosti.')+'</small>')
 }
-function backup(){download('Metaprofil-2.1-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(db,null,2))}
-function loadData(raw){
+function download(file,data,type='application/json'){
+ let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a')
+ a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),20000)
+}
+function backup(single){
+ let runs=single?[run()]:db.runs
+ download('Metaprofil-3-'+(single?'profil':'backup')+'.json',JSON.stringify({app:'metaprofil',v:3,runs,plans:db.plans.filter(p=>runs.some(r=>r.id===p.from))},null,2))
+}
+function csv(){
+ let r=run(),table=[['Profil','Kontekst','Datum','MP','Obrazac','I','P025','P975','Fuzzy','Odgovor']]
+ const base=[r.person,context(r),date(r)]
+ if(r.mode==='nav')navigatorItems.forEach(([n,q],i)=>table.push([...base,M(n).name,L(q),'','','','',navAnswer(r,i)]))
+ else rows(r).forEach(s=>s.poles.forEach((p,j)=>{if(p)table.push([...base,s.m.name,s.m.poles[j].name,...[p.mean,p.lo,p.hi,p.bf].map(v=>v.toFixed(5).replace('.',',')),''])}))
+ const quote=v=>'"'+(/^[\s]*[=@+\-]/.test(v)?"'":'')+String(v).replaceAll('"','""')+'"'
+ download('Metaprofil-3.csv','\ufeff'+table.map(a=>a.map(quote).join(';')).join('\r\n'),'text/csv')
+}
+const check=x=>{if(!x)throw Error('format')}
+function migrate(data){
+ let old=MPData.read(data.prijenos??data,cat())
+ return {plans:[],runs:old.runs.map(r=>{
+ let person=old.people.find(p=>p.id===r.personId)
+ return {old:r,metadata:person,id:uid(),person:person.name,ctx:r.ctx,scope:r.scope,mode:r.mode,date:r.date,done:true}
+ })}
+}
+function validate(d){
+ if(d?.v!==3)return migrate(d)
+ const str=s=>typeof s==='string'&&s.length<10000
+ check(d.app==='metaprofil'&&Array.isArray(d.runs)&&Array.isArray(d.plans))
+ let map=new Map()
+ let runs=d.runs.map(r=>{
+ check(str(r.id)&&!map.has(r.id)&&str(r.person)&&r.person.trim()&&str(r.ctx)&&str(r.date)&&modes.includes(r.mode)&&typeof r.done==='boolean')
+ let id=uid();map.set(r.id,id)
+ if(r.old){
+ let data=migrate({app:'metaprofil',v:2,people:[r.metadata],runs:[r.old]})
+ return {...data.runs[0],id}
+ }
+ check(Array.isArray(r.scope)&&r.scope.every(n=>Number.isInteger(n)&&M(n)&&n!==60)&&new Set(r.scope).size===r.scope.length)
+ let base=E.build(r.mode,r.scope)
+ check(base.length===r.base&&base.length>0&&Array.isArray(r.order)&&base.every((k,j)=>k===r.order[j])&&r.order.length<=E.limit(r)&&Number.isInteger(r.i)&&r.i>=0&&r.i<r.order.length&&r.a&&typeof r.a==='object'&&Number.isInteger(r.c)&&r.c>=0&&r.c<=10)
+ let a={}
+ for(let [i,k] of r.order.entries()){
+ if(i>=base.length)check(k===E.next({...r,a,order:r.order.slice(0,i)})&&typeof k==='string')
+ let v=r.a[k]
+ if(v!=null){
+ if(r.mode==='nav'){
+ if(r.done||i<r.i)check(validNav(i,v))
+ else {
+ let typ=navigatorItems[i][2]
+ check(validNav(i,v)||typ==='text'&&str(v)||typ==='rank'&&Array.isArray(v)&&v.length===3&&v.every(str)||['ten','rate'].includes(typ)&&Array.isArray(v)&&v.length===M(navigatorItems[i][0]).poles.length&&v.every(x=>x==null||Number.isInteger(x)&&x>=0&&x<=10))
+ }
+ }else if(r.mode==='int')check(str(v.note)&&Array.isArray(v.counts)&&v.counts.length===M(k).poles.length&&v.counts.every(x=>Number.isInteger(x)&&x>=0&&x<=100000))
+ else check(Number.isInteger(v)&&v>=0&&v<=4)
+ }
+ a[k]=v
+ }
+ return {...r,a,id}
+ })
+ let plans=d.plans.map(p=>{
+ check(str(p.aim)&&/^\d+-\d+$/.test(p.aim)&&str(p.due)&&str(p.note)&&Number.isInteger(p.target)&&p.target>=0&&p.target<=100&&map.has(p.from))
+ let [n,j]=p.aim.split('-').map(Number)
+ check(M(n)?.poles[j])
+ return {...p,id:uid(),from:map.get(p.from)}
+ })
+ return {runs,plans}
+}
+function restore(raw){
  try{
-  const obj=JSON.parse(raw),profile=obj?.vrsta==='profil';
-  const imported=MPData.read(profile?obj.prijenos:obj,bank().m);
-  if(profile&&(imported.people.length!==1||imported.runs.length!==1))throw Error();
-  if(conflict||invalid&&profile)return toast(t('Prvo riješi upozorenje o pohrani.','Prvo reši upozorenje o čuvanju.'));
-  if(invalid&&!confirm(t('Oštećeni zapis bit će zamijenjen. Jesi li preuzeo izvornik?','Oštećeni zapis će biti zamenjen. Da li si preuzeo original?')))return;
-  if(!confirm(profile?t('Dodati profil kao zasebnu osobu?','Dodati profil kao zasebnu osobu?'):t('Zamijeniti sve podatke?','Zameniti sve podatke?')+' '+imported.people.length+' osoba · '+imported.runs.length+' '+t('mjerenja','merenja')))return;
-  if(profile){
-   const p=imported.people[0],r=imported.runs[0];p.id=uid();r.personId=p.id;r.id=uid();db.people.unshift(p);db.runs.unshift(r);
-   }else{db=imported;invalid=false}
-  save();go('home');
- }catch(e){toast(t('Neispravan JSON ili format podataka.','Neispravan JSON ili format podataka.'))}
+ let imported=validate(JSON.parse(raw))
+ check(imported.runs.length)
+ if(!confirm(T('Dodati zapise bez brisanja postojećih? Broj zapisa','Dodati zapise bez brisanja postojećih? Broj zapisa')+' · '+imported.runs.length))return
+ db.runs=imported.runs.concat(db.runs);db.plans=imported.plans.concat(db.plans);activeTab='all';save();go('history')
+ }catch{pop(T('Uvoz nije uspio','Uvoz nije uspeo'),'<p>'+T('Provjeri sadrži li JSON valjanu kopiju s mjerenjima. Postojeći podaci su sačuvani.','Proveri da li JSON sadrži ispravnu kopiju sa merenjima. Postojeći podaci su sačuvani.')+'</p>')}
 }
-function exportFile(type){
- const r=run(),d=report(r);if(!d)return;
- const rr=d.prijenos.runs[0];d.jezik=sr?'sr-Latn':'hr';
- if(type==='json')return download('Metaprofil-profil-2.1.json',JSON.stringify(d,null,2));
- const rows=rr.scope.map(n=>{
-  const m=mp(n),s=d.scores.find(x=>x.n===n),a=rr.answers[n];
-  return {m,s,n,answer:a?.skip?'Preskočeno':a?.legacy?a.legacy.filter(v=>v!=null).map(i=>m.poles[i].name).join(' → '):a?.vals?.join(' · ')||a?.x?.map(x=>x??'—').join(' / ')||'—',note:a?.note||''};
- });
- if(type==='csv'){
-  const quote=v=>{let str=String(v??'');if(/^\s*[=+@-]/.test(str))str="'"+str;return '"'+str.replace(/"/g,'""')+'"'};
-  const data=[['Osoba','Kontekst','Datum',t('Način','Način'),'Br.','Obrazac','Odgovori','Pol','Bayes','2,5 %','97,5 %','Fuzzy','BF','D','I','B','H','U',t('Bilješka','Beleška'),t('Bilješka uz mjerenje','Beleška uz merenje')]];
-  for(const {m,s,n,answer,note} of rows)for(const p of s?.poles||[null])data.push([name(r),ctx(r),r.date,modes()[r.mode],n,m.name,answer,p?.name,...[p?.mean,p?.lo,p?.hi,p?.bf,s?.bf,s?.D,s?.I,s?.B,s?.H,s?.U].map(pct),note,rr.note]);
-  return download('Metaprofil-2.1.csv','\ufeff'+data.map(row=>row.map(quote).join(';')).join('\r\n'),'text/csv;charset=utf-8');
+document.addEventListener('input',e=>{
+ let t=e.target
+ if(t.id==='search'){query=t.value;$('#matches').innerHTML=matches();return}
+ if(page!=='test')return
+ let r=run(),k=r.order[r.i],a=r.a[k]
+ if(t.id==='navtext')change(t.value,false)
+ if(t.id==='notes')change({counts:a?.counts||M(k).poles.map(()=>0),note:t.value},false)
+ if(t.dataset.rank!=null||t.dataset.time!=null){
+ let v=t.dataset.rank!=null?[...(a||['','',''])]:[...(a||[0,0])]
+ if(t.dataset.rank!=null)v[t.dataset.rank]=t.value;else v[t.dataset.time]=+t.value
+ change(v,false)
  }
- $('#print').innerHTML=`<h1>Metaprofil 2.1.1</h1><h2>${esc(labelRun(r))}</h2><p>${disclaimer()} ${expBF()}</p><p>${esc(rr.note)}</p>${rows.map(({m,s,n,answer,note})=>`<section><h2>${n} · ${esc(m.name)}</h2><p>${esc(answer)}</p>${s?`<p>BF ${pct(s.bf)} · U ${pct(s.U)} · ${esc(leader(m,s))} ${caution(s)}</p>${s.poles.map(p=>`<p>${esc(p.name)} · Bayes ${pct(p.mean)} [${pct(p.lo)}, ${pct(p.hi)}] · Fuzzy ${pct(p.bf)}</p>`).join('')}`:''}<p>${esc(note)}</p></section>`).join('')}`;
- window.print();
-}
-function demo(){
- const p={id:uid(),name:t('Ogledni profil','Primer profila'),role:'Demo',note:''};db.people.push(p);
- const r={id:uid(),personId:p.id,ctx:'Posao',mode:'deep',date:new Date().toLocaleDateString('hr-HR'),done:true,note:'',scope:[35,23,36,3,4,19],answers:{}};
- for(const n of r.scope)r.answers[n]={x:n===19?[4,2,1,3,4,2,2,3,3,2,1,3]:n===4?[4,0,4]:n===3?[2,3,2]:[0,4,0]};
- db.runs.push(r);save();openRun(r.id);
-}
-function render(){
- document.documentElement.lang=sr?'sr-Latn':'hr';
- const nav=navs(),heading={...nav,home:t('Pregled','Pregled'),setup:t('Novo mjerenje','Novo merenje'),edit:'Osoba',person:'Osoba',review:'Pregled odgovora',question:t('Mjerenje','Merenje'),detail:'Bayes + Fuzzy',result:'Profil'};
- const pages={home,people,edit,person:personPage,setup:wizard,question,review,result,detail:detailPage,settings,lab:modelLab,catalog};
- const section=nav[page]?page:['edit','person'].includes(page)?'people':'home';
- root.innerHTML=`<aside>${brand()}<nav>${Object.entries(nav).map(([k,v])=>`<button ${A(k)} class="${section===k?'active':''}" ${section===k?'aria-current="page"':''}>${icon(k)}${v}</button>`).join('')}</nav>
- <div class="sidefoot"><div class="row">${icon('lock')}${t('Lokalna pohrana','Lokalno čuvanje')}</div><p>${t('Odgovori ostaju u ovom pregledniku.','Odgovori ostaju u ovom pregledaču.')}</p></div></aside>
- <main><div class="wrap"><header><div>${brand()}<h1 tabindex="-1">${heading[page]}</h1></div><div class="lang" role="group" aria-label="Jezik"><button ${A('lang','hr')} aria-label="Hrvatski" aria-pressed="${!sr}">HR</button><button ${A('lang','sr')} aria-label="Srpski" aria-pressed="${sr}">SR</button></div></header>
- <div id="status">${statusBox()}</div><div class="stack room">${pages[page]()}</div></div></main>`;
-}
-function go(next){page=next;render();window.scrollTo(0,0);$('h1').focus({preventScroll:true})}
-function openRun(id){
- rid=id;tab='overview';cat='';target='';exportOpts={notes:false,sensitive:false};go(run().done?'result':'question');
-}
-function language(k){
- sr=k==='sr';try{localStorage.setItem('metaprofil.language',sr?'sr-Latn':'hr')}catch(e){}
- render();
-}
-function advance(skip=false){
- const {r,all,n}=current();
- if(skip)answer().skip=true;
- if(!skip&&!stepOK())return;
- let i=r.step+1;
- if(skip)while(i<all.length&&all[i].n===n)i++;
- if(i>=all.length){save();return go('review')}
- r.step=i;save();go('question');
-}
-function doAction(cmd,arg,el){
- if(['home','people','settings','question','review','result'].includes(cmd))return go(cmd);
- if(cmd==='catalog'){cat='';query='';return go('catalog')}
- if(cmd==='lab'||cmd==='learn'){labFrom=cmd==='learn'?'detail':'';return go('lab')}
- if(cmd==='labMode'){labMode=arg;return render()}
- if(cmd==='example'){markers=[+arg,+arg/3];return render()}
- if(cmd==='lang')return language(arg);
- if(cmd==='start')return start(arg);
- if(cmd==='discard'){
-  if(confirm(t('Obrisati nedovršeno mjerenje?','Obrisati nedovršeno merenje?'))){
-   db.runs=db.runs.filter(p=>p.id!==rid);save();go('home');
-  }
-  return;
+})
+document.addEventListener('change',async e=>{
+ let t=e.target,v=t.value
+ switch(t.id){
+ case 'ctx':$('#custom').hidden=v!=='10';break
+ case 'mode':{let data=[$('#person').value,$('#ctx').value,$('#custom').value];setup(v);$('#person').value=data[0];$('#ctx').value=data[1];$('#custom').hidden=data[1]!=='10';$('#custom').value=data[2];break}
+ case 'category':category=v;$('#matches').innerHTML=matches();break
+ case 'left':left=v;draw();break
+ case 'right':right=v;draw();break
+ case 'file':if(t.files[0]){let file=t.files[0];t.value='';restore(await file.text())}break
  }
- if(cmd==='startPerson')return start('quick',pid);
- if(cmd==='again')return start(run().mode,run().personId,run());
- if(cmd==='mode'||cmd==='scope'){setup[cmd]=arg;return render()}
- if(cmd==='pickcat'){
-  const group=bank().m.filter(m=>m.cat===arg).map(m=>m.n),selected=group.every(n=>setup.custom.includes(n));
-  setup.custom=arg==='all'?bank().m.map(m=>m.n):arg==='none'?[]:selected?setup.custom.filter(n=>!group.includes(n)):[...new Set([...setup.custom,...group])].sort((a,b)=>a-b);
-  return render();
+})
+document.addEventListener('click',async e=>{
+ let el=e.target.closest('[data-a]');if(!el)return
+ let [cmd,v,w]=el.dataset.a.split(':'),r=run(),k=r?.order?.[r.i],a=r?.a?.[k]
+ if(['home','history','book','compare'].includes(cmd))return go(cmd)
+ switch(cmd){
+ case 'theme':db.dark=!db.dark;save();draw();break
+ case 'language':return pop('Jezik','<div class="stack">'+['hr','sr'].map((l,i)=>btn('lang:'+l,['Hrvatski','Srpski · latinica'][i],l===db.lang?'primary':'soft')).join('')+'</div>')
+ case 'lang':db.lang=v;save();modal.close();draw();break
+ case 'close':return modal.close()
+ case 'about':return pop('Kako radi Metaprofil?', '<p>'+T('Odaberi procjenu i jednu stvarnu situaciju. Za svaku tvrdnju označi koliko često opisuje tvoje ponašanje. Ne postoje dobri ili loši odgovori.','Izaberi procenu i jednu stvarnu situaciju. Za svaku tvrdnju označi koliko često opisuje tvoje ponašanje. Ne postoje dobri ili loši odgovori.')+'</p><p>'+T('Nakon procjene otvori rezultate, usporedi različite situacije i odaberi što želiš isprobati.','Posle procene otvori rezultate, uporedi različite situacije i izaberi šta želiš da isprobaš.')+'</p><small>'+T('Alat za samoprocjenu bez kliničke ili selekcijske primjene.','Alat za samoprocenu bez kliničke ili selekcione primene.')+'</small>'+btn('method','Bayesian–Fuzzy','text','book'))
+ case 'differences':return pop(T('Usporedi procjene','Uporedi procene'),modes.slice(0,3).map((m,i)=>'<div class="line"><b>'+name(m)+'</b><p>'+desc(m)+'</p><small>'+scopeFor(m).length+' '+T('metaprograma','metaprograma')+' · '+[30,83,171][i]+' + '+[5,7,35][i]+' '+T('dodatnih pitanja','dodatnih pitanja')+'</small>'+(i===2?'<small>'+T('Po izboru još 16 pitanja o osjetljivim temama.','Po izboru još 16 pitanja o osetljivim temama.')+'</small>':'')+btn('setup:'+m,T('Odaberi','Izaberi'),'text')+'</div>').join(''))
+ case 'detail':return detail(+v)
+ case 'setup':return setup(v)
+ case 'repeat':{
+ let prior=get(v);setup(prior.mode);$('#person').value=prior.person;$('#ctx').value=prior.c??10;$('#custom').hidden=$('#ctx').value!=='10';$('#custom').value=prior.ctx
+ if($('#sens'))$('#sens').checked=prior.scope.includes(50)
+ if($('#extent'))$('#extent').value=prior.scope.length===1?String(prior.scope[0]):prior.scope.length>12?'all':'short'
+ break}
+ case 'start':return start()
+ case 'open':id=v;level=0;selected='';return go(get(v).done?'result':'test')
+ case 'tab':activeTab=v;draw();break
+ case 'rate':case 'one':change(+v);break
+ case 'sub':{let arr=[...(a||M(navigatorItems[r.i][0]).poles.map(()=>null))];arr[+v]=+w;change(arr);break}
+ case 'raise':{let arr=[...(a||['','',''])];[arr[v],arr[v-1]]=[arr[v-1],arr[v]];change(arr);break}
+ case 'center':change([0,0]);break
+ case 'more':case 'less':{let counts=a?.counts||M(k).poles.map(()=>0);counts[v]=Math.max(0,counts[v]+(cmd==='more'?1:-1));change({counts,note:a?.note||''});break}
+ case 'back':if(r.i>0){r.i--;save();go('test')}break
+ case 'next':case 'skip':return advance(cmd==='skip')
+ case 'level':level=+v;draw();break
+ case 'expand':root.querySelectorAll('details').forEach(t=>t.open=true);break
+ case 'method':return method()
+ case 'settings':return settings()
+ case 'install':
+ if(promptEvent){modal.close();await promptEvent.prompt();promptEvent=null;return}
+ return pop(T('Instalacija','Instalacija'),'<p>'+T('Otvori HTTPS adresu u pregledniku. U izborniku potraži „Instaliraj aplikaciju” ili „Dodaj na početni zaslon”. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon.','Otvori HTTPS adresu u pregledaču. U meniju potraži „Instaliraj aplikaciju” ili „Dodaj na početni ekran”. Na iPhone uređaju u Safariju izaberi Deli pa Dodaj na početni ekran.')+'</p><small>'+T('Samostalna HTML datoteka nema PWA instalaciju. Ako je aplikacija već instalirana, otvori je preko njezine ikone.','Samostalni HTML fajl nema PWA instalaciju. Ako je aplikacija već instalirana, otvori je preko njene ikone.')+'</small>')
+ case 'update':try{let reg=await window.reg.update();modal.close();if(reg.waiting){navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});reg.waiting.postMessage('apply')}else toast(reg.installing?T('Preuzimanje je u tijeku. Provjeri ponovno.','Preuzimanje je u toku. Proveri ponovo.'):'Nema novih verzija.')}catch{modal.close();toast(T('Provjeri mrežnu vezu.','Proveri mrežnu vezu.'))}break
+ case 'backup':return backup(false)
+ case 'import':return $('#file').click()
+ case 'legacy':return restore(localStorage.getItem(MPData.key)||localStorage.getItem(MPData.oldKey))
+ case 'export':return pop('Izvoz','<div class="stack"><p>'+T('Izvoz može sadržavati ime, osjetljive teme i bilješke. PDF spremi kroz dijalog za ispis.','Izvoz može sadržati ime, osetljive teme i beleške. PDF sačuvaj kroz dijalog za štampanje.')+'</p>'+btn('print',T('Ispis / PDF','Štampa / PDF'),'primary')+btn('csv','CSV · '+T('Rezultati','Rezultati'))+btn('json','JSON · '+T('Cijeli zapis','Ceo zapis'))+'</div>')
+ case 'print':modal.close();root.querySelectorAll('details').forEach(t=>t.open=true);return window.print()
+ case 'csv':return csv()
+ case 'json':return backup(true)
+ case 'pair':left=v;right='';return go('compare')
+ case 'transfer':$('#aim').value=v;$('#target').value=w;$('#plan').focus();return
+ case 'plan':{
+ let target=$('#target'),note=$('#plan')
+ if(!target.value||!target.checkValidity())return target.focus()
+ if(!note.value.trim())return note.focus()
+ db.plans.unshift({id:uid(),from:v,aim:$('#aim').value,target:+target.value,due:$('#due').value,note:note.value.trim()})
+ save();draw();toast(T('Plan je spremljen.','Plan je sačuvan.'));break}
+ case 'delete':case 'remove':case 'wipe':
+ if(confirm(cmd==='wipe'?T('Trajno izbrisati sve lokalne procjene i planove verzije 3.0?','Trajno izbrisati sve lokalne procene i planove verzije 3.0?'):T('Izbrisati zapis i njegove planove?','Izbrisati zapis i njegove planove?'))){
+ if(cmd==='wipe'){db.runs=[];db.plans=[]}
+ if(cmd==='delete'){db.runs=db.runs.filter(t=>t.id!==v);db.plans=db.plans.filter(p=>p.from!==v)}
+ if(cmd==='remove')db.plans=db.plans.filter(p=>p.id!==v)
+ save();go(cmd==='wipe'?'home':page)
+ }break
  }
- if(cmd==='begin')return begin();
- if(cmd==='open')return openRun(arg);
- if(cmd==='rate'){
-  const [i,v]=arg.split('-').map(Number),a=answer();a.x[i]=v;
-  for(const b of el.parentNode.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===el));
-  $('#next').disabled=!stepOK();
-  updateAnswered();
-  save();return;
- }
- if(cmd==='plus'||cmd==='minus'){
-  const a=answer(),v=Math.max(0,a.x[+arg]+(cmd==='plus'?1:-1));
-  if(Number.isSafeInteger(v)&&Number.isSafeInteger(BF.sum(a.x)-a.x[+arg]+v))a.x[+arg]=v;
-  save();return render();
- }
- if(cmd==='prev'){run().step=Math.max(0,run().step-1);save();return go('question')}
- if(cmd==='next'||cmd==='skip'){
-  if(cmd==='skip'){
-   const {a,r}=current();
-   const filled=a.legacy||a.vals?.some(v=>v.trim())||a.x?.some(v=>r.mode==='int'?v>0:v!=null);
-   if(filled&&!a.skip&&!confirm(t('Izostaviti odgovore cijelog obrasca iz rezultata?','Izostaviti odgovore celog obrasca iz rezultata?')))return;
-  }
-  return advance(cmd==='skip');
- }
- if(cmd==='unskip'||cmd==='replace'){
-  const a=answer();a.skip=false;delete a.legacy;save();return render();
- }
- if(cmd==='editstep'){run().step=steps(run()).findIndex(s=>s.n===+arg);save();return go('question')}
- if(cmd==='finish'){
-  const r=run();if(!r.scope.some(n=>BF.complete(r,mp(n))))return;
-  r.done=true;db.runs=[r,...db.runs.filter(p=>p!==r)];save();return openRun(r.id);
- }
- if(cmd==='tab'){tab=arg;cat='';render();$('.tabs')?.scrollIntoView?.({block:'nearest'});return}
- if(cmd==='cat'){cat=arg;return render()}
- if(cmd==='detail'){detail=+arg;return go('detail')}
- if(cmd==='person'){pid=arg;return go('person')}
- if(cmd==='edit'){editor=arg?{...person(arg)}:{id:'',name:'',role:'',note:''};return go('edit')}
- if(cmd==='storePerson'){
-  if(!editor.name.trim())return toast(t('Unesi ime.','Unesi ime.'));
-  editor.name=editor.name.trim();
-  if(editor.id)Object.assign(person(editor.id),editor);
-  else{editor.id=uid();db.people.unshift({...editor})}
-  pid=editor.id;save();return go('person');
- }
- if(cmd==='remove'||cmd==='delPerson'||cmd==='wipe'){
-  const msg=cmd==='wipe'?t('Obrisati sve osobe i mjerenja verzije 2.1?','Obrisati sve osobe i merenja verzije 2.1?'):cmd==='remove'?t('Obrisati ovo mjerenje?','Obrisati ovo merenje?'):t('Obrisati osobu i sva njezina mjerenja?','Obrisati osobu i sva njena merenja?');
-  if(!confirm(msg))return;
-  if(cmd==='remove')db.runs=db.runs.filter(p=>p.id!==arg);
-  else if(cmd==='delPerson'){db.people=db.people.filter(p=>p.id!==arg);db.runs=db.runs.filter(p=>p.personId!==arg)}
-  else{db.people=[];db.runs=[]}
-  save();return go('home');
- }
- if(cmd==='backup')return backup();
- if(cmd==='demo')return demo();
- if(cmd==='original')return download('metaprofil-original.json',base??localStorage.getItem(MPData.oldKey));
- if(cmd==='paste')return loadData($('#paste').value);
- if(['json','csv','print'].includes(cmd))return exportFile(cmd);
-}
-root.addEventListener('click',e=>{const el=e.target.closest('button[data-act]');if(el&&!el.disabled)doAction(el.dataset.act,el.dataset.arg||'',el)});
-root.addEventListener('input',e=>{
- const {id,value}=e.target;
- if(id==='query'){query=value;$('#found').innerHTML=found();return}
- if(id==='newName'||id==='customCtx'){setup[id]=value;return}
- if(['pName','pRole','pNote'].includes(id)){editor[id.slice(1).toLowerCase()]=value;return}
- if(/^lab\d$/.test(id)){
-  (labMode==='int'?markers:lab)[+id[3]]=+value;$('#out'+id[3]).textContent=value;$('#sim').innerHTML=simulation();return;
- }
- if(id==='qnote')answer().note=value;
- else if(id==='rnote')run().note=value;
- else if(/^val\d$/.test(id)){
-  const a=answer();while(a.vals.length<5)a.vals.push('');a.vals[+id[3]]=value;
- }else if(/^mark\d+$/.test(id)){
-  const v=Number(value),i=+id.slice(4),a=answer();
-  if(v<0||!Number.isSafeInteger(v)||!Number.isSafeInteger(BF.sum(a.x)-a.x[i]+v)){e.target.value=a.x[i];return}
-  a.x[i]=v;
- }else return;
- if(page==='question')updateAnswered();
- save();
-});
-root.addEventListener('change',async e=>{
- const {id,value,checked,files}=e.target;
- if(id==='language')return language(value);
- if(id==='upload'&&files?.length){
-  try{const raw=await files[0].text();e.target.value='';loadData(raw)}catch(e){toast(t('Datoteku nije moguće otvoriti.','Datoteku nije moguće otvoriti.'))}return;
- }
- if(id==='who')setup.person=value;
- else if(id==='ctx')setup.ctx=value;
- else if(id==='exclude')setup.exclude=checked;
- else if(/^m\d+$/.test(id)){
-  const n=+id.slice(1);setup.custom=setup.custom.filter(x=>x!==n);
-  if(checked)setup.custom.push(n);setup.custom.sort((a,b)=>a-b);
- }else if(id==='jump'){run().step=+value;save();return go('question')}
- else if(id==='showNotes')exportOpts.notes=checked;
- else if(id==='showSensitive')exportOpts.sensitive=checked;
- else if(id==='target')target=value;
- else if(id==='defaultScope'){db.defScope=value;save()}
- else if(/^mark\d+$/.test(id)){e.target.value=answer().x[+id.slice(4)];return}
- else return;
- render();
-});
-window.addEventListener('storage',e=>{if((e.key===MPData.key||e.key===null)&&e.newValue!==base){conflict=true;$('#status').innerHTML=statusBox()}});
-window.addEventListener('beforeunload',e=>{if(conflict||failed||invalid){e.preventDefault();e.returnValue=''}});
-window.addEventListener('afterprint',()=>{$('#print').innerHTML=''});
-window.addEventListener('mp-offline-error',()=>{offline=true;$('#status').innerHTML=statusBox()});
-render();
-})();
+})
+document.addEventListener('keydown',e=>{
+ if(modal.open||page!=='test'||['TEXTAREA','INPUT','SELECT'].includes(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return
+ if(/^[0-4]$/.test(e.key)&&measure(run())==='self')change(+e.key)
+ if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();advance(false)}
+})
+boot()

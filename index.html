@@ -1,43 +1,13 @@
 <!doctype html>
 <html lang="hr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#102d34">
-<title>Metaprofil 2.1.1 · Bayesian–Fuzzy</title>
-<link rel="stylesheet" href="./app.css">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Metaprofil 3.0</title>
+<meta name="theme-color" content="#7139cf"><meta name="description" content="Interaktivna samoprocjena, istraživanje metaprograma i praćenje promjena.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo.svg"><link rel="apple-touch-icon" href="apple.png">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div id="print"></div>
-<div id="app"></div>
-<section id="welcome" aria-label="Metaprofil 2.1.1">
- <div class="eyebrow">METAPROFIL 2.1.1 · HR / SR</div>
- <h1>Kako otvoriti aplikaciju</h1>
- <p>Za rad upitnika potreban je JavaScript. Ako ovaj tekst ostane na ekranu, aplikacija se nije pokrenula u ovom prikazu.</p>
- <ol>
-  <li>U ChatGPT-u odaberi <strong>Preuzmi</strong>. Ako si preuzeo ZIP, prvo ga raspakiraj.</li>
-  <li>U mapi <strong>Preuzimanja</strong> otvori <strong>Metaprofil-2.1.1.html</strong> u Chromeu, Edgeu, Firefoxu ili Safariju.</li>
-  <li>Na početnoj stranici odaberi <strong>Novo mjerenje</strong> ili <strong>Isprobaj model</strong>.</li>
- </ol>
- <p>Ako koristiš paket za GitHub, drži sve datoteke zajedno i otvori <strong>index.html</strong>.</p>
- <hr>
- <div lang="sr-Latn"><h2>Kako pokrenuti aplikaciju</h2>
- <p>Upitnik zahteva JavaScript. Preuzmi datoteku iz ChatGPT-a. Raspakuj ZIP ako ga koristiš, zatim otvori <strong>Metaprofil-2.1.1.html</strong> u pregledaču. Za srpski izaberi <strong>SR</strong> u zaglavlju.</p>
- <p>Za GitHub paket ostavi sve datoteke u istom direktorijumu i otvori <strong>index.html</strong>.</p></div>
-</section>
-<div id="toast" role="status" aria-live="polite"></div>
-<script src="./catalog.js"></script>
-<script src="./model.js"></script>
-<script src="./data.js"></script>
-<script src="./app.js"></script>
-
-<script>
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
- navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>window.dispatchEvent(new Event('mp-offline-error')));
-}
-</script>
-</body>
-</html>
+<body><header id="head"></header><main id="root"><section class="panel"><h1>Metaprofil 3.0</h1><p id="loading">Učitavanje aplikacije…</p><noscript>Za rad aplikacije uključi JavaScript u pregledniku.</noscript></section></main>
+<div id="warn" role="status"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><input hidden type="file" id="file" accept=".json,application/json">
+<script>setTimeout(()=>{let l=document.getElementById('loading');if(l)l.textContent='Nisu učitane sve datoteke. Ponovno otvori web-adresu ili preuzmi samostalnu HTML verziju.'},4500)</script>
+<script src="catalog.js"></script><script src="model.js"></script><script src="data.js"></script><script src="bank.js"></script><script src="engine.js"></script><script src="app.js"></script></body></html>

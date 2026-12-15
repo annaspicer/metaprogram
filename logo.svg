@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><defs><linearGradient id="l" x2="0.8" y2="1"><stop stop-color="#aa79ff"/><stop offset="1" stop-color="#5a24ba"/></linearGradient></defs>
+<path fill="url(#l)" d="M32 43Q14 24 32 2Q50 24 32 43M28 52Q1 45 8 15Q29 23 28 52M36 52Q35 23 56 15Q63 45 36 52M31 60Q6 61 0 38Q13 52 31 56M33 60Q58 61 64 38Q51 52 33 56"/></svg>

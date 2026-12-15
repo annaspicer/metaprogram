@@ -1,23 +1,20 @@
-/* Metaprofil 2.1 · prefix inherited for old cache cleanup */
-const PREFIX = 'metaprofil-1.1-' + encodeURIComponent(self.registration.scope) + '-';
-const CACHE = PREFIX + '575390627e511b34';
-const SHELL = ["./", "./index.html", "./app.css", "./catalog.js", "./model.js", "./data.js", "./app.js", "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
-const local = SHELL.map(p => new URL(p,self.registration.scope).href);
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(local.map(u=>new Request(u,{cache:'reload'})))));
-});
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX) && k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
-});
-self.addEventListener('fetch', e => {
-  const req=e.request;
-  if(req.method!=='GET') return;
-  const u=new URL(req.url);
-  u.search=''; u.hash='';
-  if(!local.includes(u.href)) return;
-  e.respondWith(caches.open(CACHE).then(async c => {
-    const hit=await c.match(u.href);
-    if(hit) return hit;
-    return fetch(req);
-  }));
-});
+const scopeKey='mp3-'+self.registration.scope+'-'
+const cacheName=scopeKey+'301'
+const files=['./','app.js','bank.js','engine.js','model.js','catalog.js','data.js','logo.svg','style.css','manifest.webmanifest','vista.svg','apple.png','icon192.png','icon512.png','mask512.png']
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const cache=await caches.open(cacheName)
+ await cache.addAll(files.map(f=>new Request(f,{cache:'reload',redirect:'error'})))
+})()))
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ for(const key of await caches.keys())if(key.startsWith(scopeKey)&&key!==cacheName)await caches.delete(key)
+ await clients.claim()
+})()))
+self.addEventListener('message',e=>{if(e.data==='apply')self.skipWaiting()})
+self.addEventListener('fetch',e=>{
+ const u=new URL(e.request.url)
+ if(e.request.method!=='GET'||!u.href.startsWith(self.registration.scope))return
+ let path=u.href.slice(self.registration.scope.length).split('?')[0]
+ if(!path||path==='index.html')path='./'
+ if(!files.includes(path))return
+ e.respondWith(caches.open(cacheName).then(async c=>(await c.match(path))||fetch(e.request)))
+})
