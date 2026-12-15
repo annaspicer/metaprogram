@@ -2,45 +2,45 @@
 // Preserve all original IDs and response semantics for the 1.x/2.x reader.
 const langText=(s,l)=>s.replace(/\[([^|\]]+)\|([^\]]+)\]/g,(_,a,b)=>l==='sr'?b:a)
 const additions=[
-['Perspektiva','Iz [kojeg kuta|kog ugla] promatraš situaciju?','31',
+['Perspektiva','Iz [kojeg kuta|kog ugla] promatraš situaciju?',
 'Vlastita;Polazim od svojih potreba i dojma.;[Prvo provjerim što osjećam.|Prvo proverim šta osećam.]',
 'Tuđa;Zamišljam kako je drugoj osobi u toj situaciji.;Pokušavam opisati događaj iz tuđeg [kuta|ugla].',
 'Promatrač;Odmaknem se i pratim odnos svih sudionika.;Gledam događaj kao da ga pratim na snimci.'],
-['Strategija uspjeha','[Što ti prvo privuče pažnju na projektu?|Šta prvo privuče tvoju pažnju na projektu?]','33',
+['Strategija uspjeha','[Što ti prvo privuče pažnju na projektu?|Šta prvo privuče tvoju pažnju na projektu?]',
 'Vizija;Zamišljam kako bi projekt mogao izgledati.;Smišljam nove pravce razvoja.',
 'Realizacija;Ideju brzo pretvaram u zadatke.;Odmah tražim prvi izvediv korak.',
 'Kontrola kvalitete;Tražim slaba mjesta u prijedlogu.;Provjeravam odgovara li rezultat kriterijima.'],
-['Radna orijentacija','[Što ti je važno u zajedničkom radu?|Šta ti je važno u zajedničkom radu?]','34',
+['Radna orijentacija','[Što ti je važno u zajedničkom radu?|Šta ti je važno u zajedničkom radu?]',
 'Odnos;Važno mi je kako se ljudi slažu dok rade.;Posvećujem pažnju atmosferi u timu.',
 'Zadatak;Pratim napredak prema dogovorenom rezultatu.;U razgovoru se vraćam na zadatak.'],
-['Stil razmišljanja','[Što ti pomaže razumjeti novi pojam?|Šta ti pomaže da razumeš novi pojam?]','37',
+['Stil razmišljanja','[Što ti pomaže razumjeti novi pojam?|Šta ti pomaže da razumeš novi pojam?]',
 'Apstraktno;Tražim opći princip iza događaja.;Lako razmišljam pomoću simbola.',
 'Konkretno;Oslanjam se na primjere iz prakse.;Tražim opipljiv dokaz za ideju.'],
-['Reakcija na prijedlog','Kako odgovaraš na tuđu ideju?','37',
+['Reakcija na prijedlog','Kako odgovaraš na tuđu ideju?',
 'Slaganje;Ističem dijelove s kojima se slažem.;Tražim kako nadograditi tuđu ideju.',
 'Protivljenje;Ispitujem argumente protiv prijedloga.;Provjeravam ideju tražeći protuprimjer.'],
-['Način provjere','Kako se uvjeriš da nešto radi?','38',
+['Način provjere','Kako se uvjeriš da nešto radi?',
 'Gledanje;Želim vidjeti demonstraciju.;Gledam kako drugi koriste rješenje.',
 'Slušanje;Pomaže mi usmeno objašnjenje.;Tražim da mi netko ispriča svoje iskustvo.',
 'Čitanje;Čitam pisane dokaze.;Prije odluke proučavam dokumentaciju.',
 'Isprobavanje;Želim samostalno isprobati postupak.;Prije odluke napravim mali pokus.'],
-['Stil rukovođenja','Kako usmjeravaš sebe i druge?','40',
+['Stil rukovođenja','Kako usmjeravaš sebe i druge?',
 'Usmjeravanje;Raspoređujem zadatke za sebe i druge.;Govorim timu kako podijeliti posao.',
 'Samorefleksija;Usmjeravam svoj rad i ostavljam drugima slobodu.;Samostalno procjenjujem svoje obaveze.',
 'Podučavanje;Lakše usmjerim druge nego sebe.;Drugima dajem upute dok još tražim vlastiti smjer.',
 'Suzdržano vodstvo;Vidim što treba učiniti, ali oklijevam davati upute.;Čekam da me pitaju za savjet.',
 'Uz mentorstvo;Tražim da mi netko pomogne odrediti korake.;Trebam vodstvo da razjasnim uloge.'],
-['Redoslijed usporedbe','[Što primjećuješ i kojim redom?|Šta primećuješ i kojim redom?]','27–28',
+['Redoslijed usporedbe','[Što primjećuješ i kojim redom?|Šta primećuješ i kojim redom?]',
 'Samo sličnosti;Kod usporedbe ostajem na zajedničkim crtama.;Opisujem samo ono što je isto.',
 'Sličnosti pa razlike;Prvo tražim zajedničko pa odstupanja.;Nakon sličnosti nabrajam razlike.',
 'Razlike pa sličnosti;Prvo tražim odstupanja pa zajedničko.;Nakon razlika nabrajam sličnosti.',
 'Samo razlike;Uspoređujem samo po razlikama.;Zadržim se na onome što je različito.'],
-['Razina aktivnosti','Kada obično kreneš u akciju?','28–29',
+['Razina aktivnosti','Kada obično kreneš u akciju?',
 'Preaktivno;Djelujem prije nego što se pojavi potreba.;Unaprijed pripremam rješenja.',
 'Aktivno;Na novu potrebu reagiram odmah.;Brzo krećem čim dobijem zadatak.',
 'Reaktivno;Pričekam dok ne osjetim pritisak roka.;Prvo dugo analiziram pa tek onda djelujem.',
 'Nereaktivno;Zadržavam vlastiti ritam unatoč vanjskom poticaju.;Mogu pustiti da zahtjev prođe bez odgovora.'],
-['Vrsta vrijednosti','Kako biraš ono što ti je važno?','32',
+['Vrsta vrijednosti','Kako biraš ono što ti je važno?',
 'Temeljne;Vodim se načelima čak i kad nemam konkretan cilj.;Važno mi je kako postupam putem.',
 'Ciljne;Vodim se stanjem koje želim postići.;Birajući smjer mislim na željeni ishod.']
 ]
@@ -51,16 +51,15 @@ function localize(s,l){
  for(let [a,b] of Object.entries(pairs))s=s.replaceAll(a,b).replaceAll(a[0].toUpperCase()+a.slice(1),b[0].toUpperCase()+b.slice(1))
  return s
 }
-const sources={3:'34',4:'27–28',23:'24',24:'26',29:'32',30:'35',34:'39',35:'23',36:'25',39:'30',57:'36',60:'32'}
 const banks={}
 for(const l of ['hr','sr']){
  let items=banks[l]=MPBank[l].m.slice()
- additions.forEach(([name,q,src,...lines],i)=>{
+ additions.forEach(([name,q,...lines],i)=>{
  const poles=lines.map(r=>{
  let [name,st,more]=localize(r,l).split(';')
  return {name,st,more,mk:name.toLowerCase(),inf:more}
  })
- items.push({n:i+61,cat:'N',catName:'Navigator',name:localize(name,l),opis:localize(q,l),q:localize(q,l),src,poles,type:'multi',extra:poles.map(p=>[p.more])})
+ items.push({n:i+61,cat:'N',catName:'Navigator',name:localize(name,l),opis:localize(q,l),q:localize(q,l),poles,type:'multi',extra:poles.map(p=>[p.more])})
  })
 }
 const modes=['quick','standard','deep','nav','int']

@@ -30,25 +30,25 @@ const MPBank={
       "name": "Vizualno",
       "st": "Najlakše shvatim kad vidim sliku, skicu ili primjer pred sobom.",
       "mk": "vidim, jasno, slika, perspektiva. Brz govor",
-      "inf": "Pokaži: skica, graf, „pogledaj kako to izgleda”."
+      "inf": "Pokaži skicu ili graf."
      },
      {
       "name": "Auditivno",
       "st": "Najlakše shvatim kad mi netko objasni ili kad o tome razgovaram.",
       "mk": "čujem, zvuči, reci mi. Ritmičan govor",
-      "inf": "Ispričaj i razgovaraj: „poslušaj kako to zvuči”."
+      "inf": "Objasni postupak u razgovoru."
      },
      {
       "name": "Kinestetički",
       "st": "Najlakše shvatim kad sam isprobam i osjetim kako ide.",
       "mk": "osjećam, čvrsto, uhvatiti. Sporiji govor, pauze",
-      "inf": "Daj da isproba: „primi to u ruke, osjeti kako ide”."
+      "inf": "Omogući osobi da sama isproba postupak."
      },
      {
       "name": "Jezično-logički",
       "st": "Najlakše shvatim kad pročitam i složim logiku korak po korak.",
       "mk": "razumijem, logično, smisao, analiza, podaci",
-      "inf": "Daj tekst, brojke i logiku: „ima smisla jer…”."
+      "inf": "Poveži pisane podatke s logičkim objašnjenjem."
      }
     ],
     "type": "multi",
@@ -84,13 +84,13 @@ const MPBank={
      {
       "name": "Osjetilno",
       "st": "Držim se onoga što se stvarno vidjelo i čulo — činjenica.",
-      "mk": "konkretno, točno, činjenice, „što se dogodilo”",
+      "mk": "činjenice, precizni opisi događaja",
       "inf": "Navedi činjenice, primjere i provjerljive podatke."
      },
      {
       "name": "Intuitivno",
       "st": "Brzo hvatam što se krije iza riječi — značenje i mogućnosti.",
-      "mk": "naslućujem, čini mi se, obrazac, „što to znači”",
+      "mk": "intuicija, značenje, prepoznavanje obrazaca",
       "inf": "Govori o značenju, obrascima i mogućnostima."
      }
     ],
@@ -147,13 +147,13 @@ const MPBank={
       "name": "Sličnost",
       "st": "Prvo primijetim što je isto i što se uklapa u poznato.",
       "mk": "isto, kao i prije, zajedničko, i dalje",
-      "inf": "„Kao što već znaš”, „isto kao”, „zadržavamo”."
+      "inf": "Istakni sličnosti s poznatim iskustvom."
      },
      {
       "name": "Razlika",
       "st": "Prvo primijetim što je drukčije, što odskače ili ne štima.",
-      "mk": "novo, drukčije, promijenilo se, „ali”",
-      "inf": "„Potpuno novo”, „drukčije od svega”, „jedinstveno”."
+      "mk": "novosti, odstupanja, promjene",
+      "inf": "Objasni po čemu se novi pristup razlikuje od prethodnog."
      }
     ],
     "type": "bi",
@@ -183,7 +183,7 @@ const MPBank={
      {
       "name": "Umanjivanje",
       "st": "Dok nije potpuno gotovo, za mene se ne računa.",
-      "mk": "„da, ali”, samo, nije to ništa, još nije",
+      "mk": "umanjivanje uspjeha, isticanje nedostataka",
       "inf": "Prvo priznaj što nedostaje, pa pokaži što je čvrsto."
      }
     ],
@@ -234,7 +234,7 @@ const MPBank={
     "name": "Klasifikacija",
     "en": "Classification Scale",
     "opis": "Dijeliš li svijet u dvije ladice ili u nijanse.",
-    "q": "Kad nešto procjenjuješ, vidiš li jasno „da ili ne” ili stupnjeve između?",
+    "q": "Razlikuješ li pri procjeni samo dvije mogućnosti ili i prijelazne stupnjeve?",
     "poles": [
      {
       "name": "Ili–ili",
@@ -246,7 +246,7 @@ const MPBank={
       "name": "Kontinuum",
       "st": "Stvari vidim u stupnjevima. Rijetko je nešto samo crno ili bijelo.",
       "mk": "donekle, ovisi, više–manje, stupanj",
-      "inf": "Govori u stupnjevima i uvjetima: „u kojoj mjeri”."
+      "inf": "Opiši u kojoj mjeri nešto vrijedi i pod kojim uvjetima."
      }
     ],
     "type": "bi",
@@ -265,18 +265,18 @@ const MPBank={
     "name": "Priroda stvari",
     "en": "Nature",
     "opis": "Vidiš li svijet kao gotove stvari ili kao procese koji traju.",
-    "q": "Kad misliš o sebi ili o svojoj firmi, je li to „tako kako jest” ili nešto što se stalno razvija?",
+    "q": "Doživljavaš li sebe ili svoju tvrtku kao nešto trajno ili kao nešto što se stalno razvija?",
     "poles": [
      {
       "name": "Statično",
       "st": "Stvari i ljudi su uglavnom takvi kakvi jesu.",
-      "mk": "jest, takav je. Imenice: „komunikacija”, „odnos”",
-      "inf": "Govori o stanju i činjenicama: „to je tako”."
+      "mk": "imenice, opisi stanja i odnosa",
+      "inf": "Opiši sadašnje stanje i navedi činjenice."
      },
      {
       "name": "Procesno",
       "st": "Sve vidim kao proces koji se mijenja i razvija.",
-      "mk": "postaje, razvija se. Glagoli: „komuniciramo”",
+      "mk": "glagoli koji opisuju promjenu i razvoj",
       "inf": "Govori o razvoju i sljedećem koraku."
      }
     ],
@@ -339,7 +339,7 @@ const MPBank={
       "name": "Kako",
       "st": "Prvo me zanima kako to riješiti i što napraviti.",
       "mk": "kako, što sad, primjena, sljedeći korak",
-      "inf": "Preskoči povijest: „evo kako ćemo to riješiti”."
+      "inf": "Počni od načina rješavanja problema."
      }
     ],
     "type": "bi",
@@ -363,13 +363,13 @@ const MPBank={
      {
       "name": "Verbalno",
       "st": "Držim se onoga što je izrečeno. Riječi su mi mjerodavne.",
-      "mk": "citira riječi, „rekao si”",
+      "mk": "precizno prenošenje izgovorenih riječi",
       "inf": "Biraj riječi precizno. Potvrdi pisano."
      },
      {
       "name": "Neverbalno",
       "st": "Više vjerujem tonu, licu i držanju nego riječima.",
-      "mk": "komentira ton i izraz lica, „način na koji…”",
+      "mk": "osvrt na ton glasa i izraz lica",
       "inf": "Pazi na ton i držanje. Usklađenost je poruka."
      }
     ],
@@ -517,7 +517,7 @@ const MPBank={
       "name": "Otvoreno",
       "st": "Mogu mirno ostaviti stvari otvorene i vratiti se kasnije.",
       "mk": "vidjet ćemo, ostavimo otvoreno, za sada",
-      "inf": "Ostavi prostor: „ovo možemo dovršiti kasnije”."
+      "inf": "Ostavi mogućnost da se posao dovrši poslije."
      }
     ],
     "type": "bi",
@@ -541,13 +541,13 @@ const MPBank={
      {
       "name": "Kvantitativno",
       "st": "Stvari ocjenjujem brojkama, mjerama i rangom.",
-      "mk": "brojevi, postoci, rang, „koliko”",
+      "mk": "brojevi, postoci, poredak, količina",
       "inf": "Daj brojke, mjerenja i usporedbe."
      },
      {
       "name": "Kvalitativno",
       "st": "Stvari ocjenjujem po dojmu i kvaliteti iskustva.",
-      "mk": "dobro, ugodno, vrijedno, „kakvo”",
+      "mk": "opisi kvalitete, ugode i vrijednosti",
       "inf": "Opiši kvalitetu i iskustvo, ne samo brojke."
      }
     ],
@@ -578,7 +578,7 @@ const MPBank={
      {
       "name": "Raspršeno",
       "st": "Pažnja mi lako skače na više stvari istovremeno.",
-      "mk": "skače s teme na temu, „usput”",
+      "mk": "brzo prelaženje s teme na temu, usputne napomene",
       "inf": "Kratki blokovi, česte promjene, sažetak na kraju."
      }
     ],
@@ -610,7 +610,7 @@ const MPBank={
       "name": "Nekonvencionalno",
       "st": "Radije idem svojim putem, i kad to odskače od uobičajenog.",
       "mk": "po svome, zašto bi svi, drukčije",
-      "inf": "Pokaži da nije „kao kod svih”. Ostavi slobodu."
+      "inf": "Istakni posebnost pristupa i ostavi slobodu izbora."
      }
     ],
     "type": "bi",
@@ -634,7 +634,7 @@ const MPBank={
      {
       "name": "Promišljeno",
       "st": "Prije odgovora volim promisliti. Ne žurim.",
-      "mk": "pauze, „da razmislim”, odmjeren govor",
+      "mk": "stanke prije odgovora, odmjeren govor",
       "inf": "Daj vremena. Ne traži odgovor odmah."
      },
      {
@@ -726,7 +726,7 @@ const MPBank={
      {
       "name": "Disocirano",
       "st": "Sjećanja gledam sa strane, kao film o sebi.",
-      "mk": "miran ton, opis izvana, „gledano sa strane”",
+      "mk": "miran ton, opis iz perspektive promatrača",
       "inf": "Činjenice i logika. Bez pritiska na osjećaje."
      }
     ],
@@ -757,7 +757,7 @@ const MPBank={
      {
       "name": "Smjelo",
       "st": "Nove stvari dočekujem glasno i s oduševljenjem.",
-      "mk": "živ ton, geste, „idemo!”",
+      "mk": "živ ton, geste, poziv na akciju",
       "inf": "Energično. Pokaži uzbuđenje."
      }
     ],
@@ -828,7 +828,7 @@ const MPBank={
       "name": "Unutarnji",
       "st": "Znam iznutra je li nešto dobro. Tuđe mišljenje mi je samo informacija.",
       "mk": "znam, osjetim, ja odlučujem",
-      "inf": "„Samo ti možeš procijeniti”, „pogledaj pa odluči”."
+      "inf": "Prepusti osobi da sama procijeni rezultat."
      },
      {
       "name": "Vanjski",
@@ -951,19 +951,19 @@ const MPBank={
      {
       "name": "Aktivno",
       "st": "Krenem odmah i ispravljam u hodu.",
-      "mk": "kratke rečenice, aktiv, „napravimo”",
-      "inf": "„Kreni odmah”, „samo napravi”, „zašto čekati”."
+      "mk": "kratke rečenice, aktivni glagoli, poziv na akciju",
+      "inf": "Predloži prvi korak koji se može poduzeti odmah."
      },
      {
       "name": "Refleksivno",
       "st": "Prvo razmislim i procijenim, pa onda krenem.",
-      "mk": "razmotriti, analizirati, „moglo bi”",
-      "inf": "„Razmisli”, „kad proučiš”, „uzmi vremena”."
+      "mk": "razmatranje mogućnosti, analiza",
+      "inf": "Ostavi dovoljno vremena za razmišljanje."
      },
      {
       "name": "Reaktivno",
       "st": "Krenem tek kad me nešto ili netko pokrene.",
-      "mk": "pasiv, „dogodilo se”, čeka poziv",
+      "mk": "pasivne konstrukcije, čekanje poticaja",
       "inf": "Daj jasan povod i rok."
      },
      {
@@ -1083,7 +1083,7 @@ const MPBank={
       "name": "Samostalno",
       "st": "Najbolje radim nasamo, s vlastitom odgovornošću.",
       "mk": "ja, moj dio, bez tuđeg upletanja",
-      "inf": "„Tvoja odgovornost”, „odlučuješ kako”."
+      "inf": "Razjasni odgovornost i ostavi slobodu u izboru postupka."
      },
      {
       "name": "Uz druge",
@@ -1095,7 +1095,7 @@ const MPBank={
       "name": "Timski",
       "st": "Najbolje radim kad dijelimo posao i odgovornost.",
       "mk": "mi, zajedno, naš posao",
-      "inf": "„Zajedno”, „mi”, „dijelimo odgovornost”."
+      "inf": "Istakni zajednički rad i podjelu odgovornosti."
      },
      {
       "name": "Uz vodstvo",
@@ -1231,7 +1231,7 @@ const MPBank={
       "name": "Automatski",
       "st": "Dovoljan mi je jedan dobar primjer. Povjerenje dajem unaprijed.",
       "mk": "odmah, vidi se, na prvu",
-      "inf": "„Možeš pretpostaviti”, brza odluka."
+      "inf": "Ponudi polazište za brzu odluku."
      },
      {
       "name": "Broj puta",
@@ -1249,7 +1249,7 @@ const MPBank={
       "name": "Uvijek iznova",
       "st": "Nikad nije posve gotovo. Provjeravam svaki put.",
       "mk": "svaki put, nikad se ne zna",
-      "inf": "„Provjeri svaki put”, „uvjeri se na licu mjesta”."
+      "inf": "Omogući novu provjeru pri svakom pokušaju."
      }
     ],
     "type": "multi",
@@ -1286,13 +1286,13 @@ const MPBank={
       "name": "Prema",
       "st": "Pokreće me ono što želim postići ili dobiti.",
       "mk": "postići, dobiti, imati, cilj",
-      "inf": "„Postići”, „dobiti”, „korist”, „cilj”."
+      "inf": "Usmjeri razgovor na željeni ishod i njegovu korist."
      },
      {
       "name": "Od",
       "st": "Pokreće me ono što želim izbjeći ili riješiti.",
       "mk": "izbjeći, riješiti se, da ne bude, problem",
-      "inf": "„Izbjeći”, „spriječiti”, „riješiti problem”."
+      "inf": "Razmotri koji bi se problem mogao spriječiti."
      }
     ],
     "type": "bi",
@@ -1316,14 +1316,14 @@ const MPBank={
      {
       "name": "Opcije",
       "st": "Volim imati više mogućnosti i smišljati vlastiti način.",
-      "mk": "mogućnosti, izbor, kriteriji, „moglo bi”",
-      "inf": "„Mogućnosti”, „alternativa”, „može i drukčije”."
+      "mk": "mogućnosti, izbor, kriteriji",
+      "inf": "Ponudi nekoliko različitih mogućnosti."
      },
      {
       "name": "Procedure",
       "st": "Volim provjeren postupak koji slijedim od početka do kraja.",
-      "mk": "priča redom: „prvo… onda…”, „moralo se”",
-      "inf": "„Prvi korak”, „zatim”, „provjeren postupak”."
+      "mk": "kronološki opis, redoslijed koraka",
+      "inf": "Prikaži provjereni postupak korak po korak."
      }
     ],
     "type": "bi",
@@ -1377,33 +1377,33 @@ const MPBank={
     "poles": [
      {
       "name": "Nužnost",
-      "st": "„Moram” — radim jer se mora.",
+      "st": "Radim ono što smatram svojom obvezom.",
       "mk": "moram, trebam, mora se",
-      "inf": "„Treba”, „mora se”, „nužno je”."
+      "inf": "Objasni zašto je korak nužan."
      },
      {
       "name": "Želja",
-      "st": "„Želim” — radim jer to hoću.",
+      "st": "Radim ono što želim.",
       "mk": "želim, hoću, volim",
-      "inf": "„Želiš li”, „privlači te”."
+      "inf": "Istraži što osobu privlači."
      },
      {
       "name": "Mogućnost",
-      "st": "„Mogu” — radim jer vidim što je moguće.",
+      "st": "Djelujem kad prepoznam što mogu učiniti.",
       "mk": "mogu, moguće je, dalo bi se",
-      "inf": "„Možeš”, „moguće je”, „otvara se”."
+      "inf": "Pokaži koje se mogućnosti otvaraju."
      },
      {
       "name": "Izbor",
-      "st": "„Biram” — radim jer je to moja odluka.",
+      "st": "Djelujem na temelju vlastitog izbora.",
       "mk": "biram, moja odluka, moj izbor",
-      "inf": "„Tvoj izbor”, „odluka je tvoja”."
+      "inf": "Prepusti odluku osobi."
      },
      {
       "name": "Nemogućnost",
-      "st": "„Ne mogu drukčije” — vidim prije svega ograničenja.",
+      "st": "Najprije primjećujem ograničenja koja mi sužavaju izbor.",
       "mk": "ne mogu, nemoguće, ne ide",
-      "inf": "Priznaj ograničenje, pa pitaj „što bi ipak išlo?”."
+      "inf": "Priznaj ograničenja i istraži preostale mogućnosti."
      }
     ],
     "type": "multi",
@@ -1415,7 +1415,7 @@ const MPBank={
      ],
      [
       "Kad nešto počinjem, mislim na to koliko to želim.",
-      "Svoje odluke često opisujem riječima „to hoću”."
+      "Kad opisujem svoje odluke, često ističem vlastite želje."
      ],
      [
       "Prvo se pitam što je izvedivo.",
@@ -1535,7 +1535,7 @@ const MPBank={
       "name": "Optimiziranje",
       "st": "Radim najbolje što mogu s onim što imam i idem dalje.",
       "mk": "dovoljno dobro, korak po korak",
-      "inf": "Naglasi napredak i „dovoljno dobro”."
+      "inf": "Istakni napredak i dogovori kada je rezultat dovoljno dobar."
      },
      {
       "name": "Perfekcionizam",
@@ -1656,7 +1656,7 @@ const MPBank={
       "name": "Suradnički",
       "st": "Volim kad svi dobiju i uspijemo zajedno.",
       "mk": "zajedno, dogovor, svi dobiju",
-      "inf": "Zajednička korist: „svi dobivamo”."
+      "inf": "Objasni kakvu korist ostvaruju svi sudionici."
      }
     ],
     "type": "bi",
@@ -1680,7 +1680,7 @@ const MPBank={
      {
       "name": "Posredno",
       "st": "Puno toga razumijem iz konteksta. Ne treba sve izreći.",
-      "mk": "aluzije, „znaš već”, okolišanje",
+      "mk": "aluzije, neizravne poruke, okolišanje",
       "inf": "Obzirno, s uvodom i kontekstom."
      },
      {
@@ -1812,8 +1812,8 @@ const MPBank={
     "catName": "Semantički",
     "name": "Doživljaj sebe",
     "en": "Self-Experience",
-    "opis": "S čime se poistovjećuješ kad kažeš „ja”.",
-    "q": "Kad kažeš „ja”, na što prvo pomisliš?",
+    "opis": "Kako opisuješ vlastiti identitet.",
+    "q": "Kad razmišljaš o tome tko si, što ti prvo pada na pamet?",
     "poles": [
      {
       "name": "Um",
@@ -1910,7 +1910,7 @@ const MPBank={
       "name": "Svojeglavo",
       "st": "Kad mi se nešto naredi, prvi poriv mi je otpor.",
       "mk": "neću, zašto bih, meni nitko neće",
-      "inf": "Predloži, ne naređuj: „možda želiš razmotriti”."
+      "inf": "Ponudi prijedlog i ostavi prostor za razmatranje."
      }
     ],
     "type": "bi",
@@ -1997,7 +1997,7 @@ const MPBank={
       "name": "Neusklađeno",
       "st": "Često radim jedno, a mislim da bi trebalo drugo.",
       "mk": "trebalo bi, ali. Dio mene",
-      "inf": "Pomozi uskladiti „hoću” i „trebam”."
+      "inf": "Pomozi osobi uskladiti želje i obveze."
      },
      {
       "name": "Usklađeno",
@@ -2040,7 +2040,7 @@ const MPBank={
       "name": "Previše",
       "st": "Osjećam odgovornost i za ono što nije moje.",
       "mk": "moram ja, ako ja neću, tko će",
-      "inf": "Skini teret: „ovo nije tvoje”."
+      "inf": "Razjasni koje odgovornosti pripadaju drugima."
      }
     ],
     "type": "multi",
@@ -2116,7 +2116,7 @@ const MPBank={
       "name": "Pretjerano strogo",
       "st": "I za sitnice me grize savjest.",
       "mk": "krivnja, nije se smjelo, moram ispraviti",
-      "inf": "Rastereti: „ovo je u redu”."
+      "inf": "Istakni što je već dobro napravljeno."
      }
     ],
     "type": "multi",
@@ -2234,7 +2234,7 @@ const MPBank={
      {
       "name": "U vremenu",
       "st": "Uronim u trenutak i izgubim osjećaj za sat.",
-      "mk": "kasni, „zanijelo me”, spontano",
+      "mk": "spontanost, kašnjenje, gubitak osjećaja za vrijeme",
       "inf": "Podsjetnici. Dogovaraj kratkoročno."
      },
      {
@@ -2413,25 +2413,25 @@ const MPBank={
       "name": "Vizuelno",
       "st": "Najlakše shvatim kad vidim sliku, skicu ili primer pred sobom.",
       "mk": "vidim, jasno, slika, perspektiva. Brz govor",
-      "inf": "Pokaži: skica, graf, „pogledaj kako to izgleda”."
+      "inf": "Pokaži skicu ili grafikon."
      },
      {
       "name": "Auditivno",
       "st": "Najlakše shvatim kad mi neko objasni ili kad o tome razgovaram.",
       "mk": "čujem, zvuči, reci mi. Ritmičan govor",
-      "inf": "Ispričaj i razgovaraj: „poslušaj kako to zvuči”."
+      "inf": "Objasni postupak u razgovoru."
      },
      {
       "name": "Kinestetički",
       "st": "Najlakše shvatim kad sam isprobam i osetim kako ide.",
       "mk": "osećam, čvrsto, uhvatiti. Sporiji govor, pauze",
-      "inf": "Daj da isproba: „primi to u ruke, oseti kako ide”."
+      "inf": "Omogući osobi da sama isproba postupak."
      },
      {
       "name": "Jezičko-logički",
       "st": "Najlakše shvatim kad pročitam i složim logiku korak po korak.",
       "mk": "razumem, logično, smisao, analiza, podaci",
-      "inf": "Daj tekst, brojke i logiku: „ima smisla jer…”."
+      "inf": "Poveži pisane podatke s logičkim objašnjenjem."
      }
     ],
     "type": "multi",
@@ -2467,13 +2467,13 @@ const MPBank={
      {
       "name": "Čulno",
       "st": "Držim se onoga što se stvarno videlo i čulo — činjenica.",
-      "mk": "konkretno, tačno, činjenice, „šta se dogodilo”",
+      "mk": "činjenice, precizni opisi događaja",
       "inf": "Navedi činjenice, primere i proverljive podatke."
      },
      {
       "name": "Intuitivno",
       "st": "Brzo hvatam šta se krije iza reči — značenje i mogućnosti.",
-      "mk": "naslućujem, čini mi se, obrazac, „šta to znači”",
+      "mk": "intuicija, značenje, prepoznavanje obrazaca",
       "inf": "Govori o značenju, obrascima i mogućnostima."
      }
     ],
@@ -2530,13 +2530,13 @@ const MPBank={
       "name": "Sličnost",
       "st": "Prvo primetim šta je isto i šta se uklapa u poznato.",
       "mk": "isto, kao i pre, zajedničko, i dalje",
-      "inf": "„Kao što već znaš”, „isto kao”, „zadržavamo”."
+      "inf": "Istakni sličnosti s poznatim iskustvom."
      },
      {
       "name": "Razlika",
       "st": "Prvo primetim šta je drugačije, šta odskače ili ne štima.",
-      "mk": "novo, drugačije, promenilo se, „ali”",
-      "inf": "„Potpuno novo”, „drugačije od svega”, „jedinstveno”."
+      "mk": "novosti, odstupanja, promene",
+      "inf": "Objasni po čemu se novi pristup razlikuje od prethodnog."
      }
     ],
     "type": "bi",
@@ -2566,7 +2566,7 @@ const MPBank={
      {
       "name": "Umanjivanje",
       "st": "Dok nije potpuno gotovo, za mene se ne računa.",
-      "mk": "„da, ali”, samo, nije to ništa, još nije",
+      "mk": "umanjivanje uspeha, isticanje nedostataka",
       "inf": "Prvo priznaj šta nedostaje, pa pokaži šta je čvrsto."
      }
     ],
@@ -2617,7 +2617,7 @@ const MPBank={
     "name": "Klasifikacija",
     "en": "Classification Scale",
     "opis": "Deliš li svet u dve fioke ili u nijanse.",
-    "q": "Kad nešto procenjuješ, vidiš li jasno „da ili ne” ili stepene između?",
+    "q": "Da li pri proceni razlikuješ samo dve mogućnosti ili i prelazne stepene?",
     "poles": [
      {
       "name": "Ili–ili",
@@ -2629,7 +2629,7 @@ const MPBank={
       "name": "Kontinuum",
       "st": "Stvari vidim u stepenima. Retko je nešto samo crno ili belo.",
       "mk": "donekle, zavisi, više–manje, stepen",
-      "inf": "Govori u stepenima i uslovima: „u kojoj meri”."
+      "inf": "Opiši u kojoj meri nešto važi i pod kojim uslovima."
      }
     ],
     "type": "bi",
@@ -2648,18 +2648,18 @@ const MPBank={
     "name": "Priroda stvari",
     "en": "Nature",
     "opis": "Vidiš li svet kao gotove stvari ili kao procese koji traju.",
-    "q": "Kad misliš o sebi ili o svojoj firmi, da li je to „tako kako jeste” ili nešto što se stalno razvija?",
+    "q": "Da li sebe ili svoju firmu vidiš kao nešto trajno ili kao nešto što se stalno razvija?",
     "poles": [
      {
       "name": "Statično",
       "st": "Stvari i ljudi su uglavnom takvi kakvi jesu.",
-      "mk": "jeste, takav je. Imenice: „komunikacija”, „odnos”",
-      "inf": "Govori o stanju i činjenicama: „to je tako”."
+      "mk": "imenice, opisi stanja i odnosa",
+      "inf": "Opiši sadašnje stanje i navedi činjenice."
      },
      {
       "name": "Procesno",
       "st": "Sve vidim kao proces koji se menja i razvija.",
-      "mk": "postaje, razvija se. Glagoli: „komuniciramo”",
+      "mk": "glagoli koji opisuju promenu i razvoj",
       "inf": "Govori o razvoju i sledećem koraku."
      }
     ],
@@ -2722,7 +2722,7 @@ const MPBank={
       "name": "Kako",
       "st": "Prvo me zanima kako to da rešim i šta da uradim.",
       "mk": "kako, šta sad, primena, sledeći korak",
-      "inf": "Preskoči istoriju: „evo kako ćemo to rešiti”."
+      "inf": "Počni od načina rešavanja problema."
      }
     ],
     "type": "bi",
@@ -2746,13 +2746,13 @@ const MPBank={
      {
       "name": "Verbalno",
       "st": "Držim se onoga što je izrečeno. Reči su mi merodavne.",
-      "mk": "citira reči, „rekao si”",
+      "mk": "precizno prenošenje izgovorenih reči",
       "inf": "Biraj reči precizno. Potvrdi pisano."
      },
      {
       "name": "Neverbalno",
       "st": "Više verujem tonu, licu i držanju nego rečima.",
-      "mk": "komentariše ton i izraz lica, „način na koji…”",
+      "mk": "osvrt na ton glasa i izraz lica",
       "inf": "Pazi na ton i držanje. Usklađenost je poruka."
      }
     ],
@@ -2900,7 +2900,7 @@ const MPBank={
       "name": "Otvoreno",
       "st": "Mogu mirno ostaviti stvari otvorene i vratiti se kasnije.",
       "mk": "videćemo, ostavimo otvoreno, za sada",
-      "inf": "Ostavi prostor: „ovo možemo završiti kasnije”."
+      "inf": "Ostavi mogućnost da se posao završi kasnije."
      }
     ],
     "type": "bi",
@@ -2924,13 +2924,13 @@ const MPBank={
      {
       "name": "Kvantitativno",
       "st": "Stvari ocenjujem brojkama, merama i rangom.",
-      "mk": "brojevi, procenti, rang, „koliko”",
+      "mk": "brojevi, procenti, redosled, količina",
       "inf": "Daj brojke, merenja i poređenja."
      },
      {
       "name": "Kvalitativno",
       "st": "Stvari ocenjujem po utisku i kvalitetu iskustva.",
-      "mk": "dobro, prijatno, vredno, „kakvo”",
+      "mk": "opisi kvaliteta, prijatnosti i vrednosti",
       "inf": "Opiši kvalitet i iskustvo, ne samo brojke."
      }
     ],
@@ -2961,7 +2961,7 @@ const MPBank={
      {
       "name": "Raspršeno",
       "st": "Pažnja mi lako skače na više stvari istovremeno.",
-      "mk": "skače s teme na temu, „usput”",
+      "mk": "brzo prelaženje s teme na temu, usputne napomene",
       "inf": "Kratki blokovi, česte promene, sažetak na kraju."
      }
     ],
@@ -2993,7 +2993,7 @@ const MPBank={
       "name": "Nekonvencionalno",
       "st": "Radije idem svojim putem, i kad to odskače od uobičajenog.",
       "mk": "po svome, zašto bi svi, drugačije",
-      "inf": "Pokaži da nije „kao kod svih”. Ostavi slobodu."
+      "inf": "Istakni posebnost pristupa i ostavi slobodu izbora."
      }
     ],
     "type": "bi",
@@ -3017,7 +3017,7 @@ const MPBank={
      {
       "name": "Promišljeno",
       "st": "Volim da razmislim pre odgovora. Ne žurim.",
-      "mk": "pauze, „da razmislim”, odmeren govor",
+      "mk": "pauze pre odgovora, odmeren govor",
       "inf": "Daj vremena. Ne traži odgovor odmah."
      },
      {
@@ -3109,7 +3109,7 @@ const MPBank={
      {
       "name": "Disocirano",
       "st": "Sećanja gledam sa strane, kao film o sebi.",
-      "mk": "miran ton, opis spolja, „gledano sa strane”",
+      "mk": "miran ton, opis iz perspektive posmatrača",
       "inf": "Činjenice i logika. Bez pritiska na osećaje."
      }
     ],
@@ -3140,7 +3140,7 @@ const MPBank={
      {
       "name": "Smelo",
       "st": "Nove stvari dočekujem glasno i s oduševljenjem.",
-      "mk": "živ ton, geste, „idemo!”",
+      "mk": "živ ton, gestovi, poziv na akciju",
       "inf": "Energično. Pokaži uzbuđenje."
      }
     ],
@@ -3211,7 +3211,7 @@ const MPBank={
       "name": "Unutrašnji",
       "st": "Znam iznutra da li je nešto dobro. Tuđe mišljenje mi je samo informacija.",
       "mk": "znam, osetim, ja odlučujem",
-      "inf": "„Samo ti možeš proceniti”, „pogledaj pa odluči”."
+      "inf": "Prepusti osobi da sama proceni rezultat."
      },
      {
       "name": "Spoljašnji",
@@ -3334,19 +3334,19 @@ const MPBank={
      {
       "name": "Aktivno",
       "st": "Krenem odmah i ispravljam u hodu.",
-      "mk": "kratke rečenice, aktiv, „napravimo”",
-      "inf": "„Kreni odmah”, „samo napravi”, „zašto čekati”."
+      "mk": "kratke rečenice, aktivni glagoli, poziv na akciju",
+      "inf": "Predloži prvi korak koji se može preduzeti odmah."
      },
      {
       "name": "Refleksivno",
       "st": "Prvo razmislim i procenim, pa onda krenem.",
-      "mk": "razmotriti, analizirati, „moglo bi”",
-      "inf": "„Razmisli”, „kad proučiš”, „uzmi vremena”."
+      "mk": "razmatranje mogućnosti, analiza",
+      "inf": "Ostavi dovoljno vremena za razmišljanje."
      },
      {
       "name": "Reaktivno",
       "st": "Krenem tek kad me nešto ili neko pokrene.",
-      "mk": "pasiv, „dogodilo se”, čeka poziv",
+      "mk": "pasivne konstrukcije, čekanje podsticaja",
       "inf": "Daj jasan povod i rok."
      },
      {
@@ -3466,7 +3466,7 @@ const MPBank={
       "name": "Samostalno",
       "st": "Najbolje radim nasamo, sa sopstvenom odgovornošću.",
       "mk": "ja, moj deo, bez tuđeg upletanja",
-      "inf": "„Tvoja odgovornost”, „odlučuješ kako”."
+      "inf": "Razjasni odgovornost i ostavi slobodu u izboru postupka."
      },
      {
       "name": "Uz druge",
@@ -3478,7 +3478,7 @@ const MPBank={
       "name": "Timski",
       "st": "Najbolje radim kad delimo posao i odgovornost.",
       "mk": "mi, zajedno, naš posao",
-      "inf": "„Zajedno”, „mi”, „delimo odgovornost”."
+      "inf": "Istakni zajednički rad i podelu odgovornosti."
      },
      {
       "name": "Uz vođstvo",
@@ -3614,7 +3614,7 @@ const MPBank={
       "name": "Automatski",
       "st": "Dovoljan mi je jedan dobar primer. Poverenje dajem unapred.",
       "mk": "odmah, vidi se, na prvu",
-      "inf": "„Možeš pretpostaviti”, brza odluka."
+      "inf": "Ponudi polazište za brzu odluku."
      },
      {
       "name": "Broj puta",
@@ -3632,7 +3632,7 @@ const MPBank={
       "name": "Uvek iznova",
       "st": "Nikad nije sasvim gotovo. Proveravam svaki put.",
       "mk": "svaki put, nikad se ne zna",
-      "inf": "„Proveri svaki put”, „uveri se na licu mesta”."
+      "inf": "Omogući novu proveru pri svakom pokušaju."
      }
     ],
     "type": "multi",
@@ -3669,13 +3669,13 @@ const MPBank={
       "name": "Prema",
       "st": "Pokreće me ono što želim da postignem ili dobijem.",
       "mk": "postići, dobiti, imati, cilj",
-      "inf": "„Postići”, „dobiti”, „korist”, „cilj”."
+      "inf": "Usmeri razgovor na željeni ishod i njegovu korist."
      },
      {
       "name": "Od",
       "st": "Pokreće me ono što želim da izbegnem ili rešim.",
       "mk": "izbeći, rešiti se, da ne bude, problem",
-      "inf": "„Izbeći”, „sprečiti”, „rešiti problem”."
+      "inf": "Razmotri koji bi problem mogao da se spreči."
      }
     ],
     "type": "bi",
@@ -3699,14 +3699,14 @@ const MPBank={
      {
       "name": "Opcije",
       "st": "Volim da imam više mogućnosti i da smislim svoj način.",
-      "mk": "mogućnosti, izbor, kriterijumi, „moglo bi”",
-      "inf": "„Mogućnosti”, „alternativa”, „može i drugačije”."
+      "mk": "mogućnosti, izbor, kriterijumi",
+      "inf": "Ponudi nekoliko različitih mogućnosti."
      },
      {
       "name": "Procedure",
       "st": "Volim proveren postupak koji sledim od početka do kraja.",
-      "mk": "priča redom: „prvo… onda…”, „moralo se”",
-      "inf": "„Prvi korak”, „zatim”, „proveren postupak”."
+      "mk": "hronološki opis, redosled koraka",
+      "inf": "Prikaži provereni postupak korak po korak."
      }
     ],
     "type": "bi",
@@ -3760,33 +3760,33 @@ const MPBank={
     "poles": [
      {
       "name": "Nužnost",
-      "st": "„Moram” — radim jer se mora.",
+      "st": "Radim ono što smatram svojom obavezom.",
       "mk": "moram, treba da, mora se",
-      "inf": "„Treba”, „mora se”, „nužno je”."
+      "inf": "Objasni zašto je korak nužan."
      },
      {
       "name": "Želja",
-      "st": "„Želim” — radim jer to hoću.",
+      "st": "Radim ono što želim.",
       "mk": "želim, hoću, volim",
-      "inf": "„Da li želiš”, „privlači te”."
+      "inf": "Istraži šta osobu privlači."
      },
      {
       "name": "Mogućnost",
-      "st": "„Mogu” — radim jer vidim šta je moguće.",
+      "st": "Delujem kad prepoznam šta mogu da uradim.",
       "mk": "mogu, moguće je, dalo bi se",
-      "inf": "„Možeš”, „moguće je”, „otvara se”."
+      "inf": "Pokaži koje se mogućnosti otvaraju."
      },
      {
       "name": "Izbor",
-      "st": "„Biram” — radim jer je to moja odluka.",
+      "st": "Delujem na osnovu sopstvenog izbora.",
       "mk": "biram, moja odluka, moj izbor",
-      "inf": "„Tvoj izbor”, „odluka je tvoja”."
+      "inf": "Prepusti odluku osobi."
      },
      {
       "name": "Nemogućnost",
-      "st": "„Ne mogu drugačije” — vidim pre svega ograničenja.",
+      "st": "Najpre primećujem ograničenja koja mi sužavaju izbor.",
       "mk": "ne mogu, nemoguće, ne ide",
-      "inf": "Priznaj ograničenje, pa pitaj „šta bi ipak išlo?”."
+      "inf": "Priznaj ograničenja i istraži preostale mogućnosti."
      }
     ],
     "type": "multi",
@@ -3798,7 +3798,7 @@ const MPBank={
      ],
      [
       "Kad nešto počinjem, mislim na to koliko to želim.",
-      "Svoje odluke često opisujem rečima „to hoću”."
+      "Kada opisujem svoje odluke, često ističem sopstvene želje."
      ],
      [
       "Prvo se pitam šta je izvodljivo.",
@@ -3918,7 +3918,7 @@ const MPBank={
       "name": "Optimiziranje",
       "st": "Radim najbolje što mogu s onim što imam i idem dalje.",
       "mk": "dovoljno dobro, korak po korak",
-      "inf": "Naglasi napredak i „dovoljno dobro”."
+      "inf": "Istakni napredak i dogovori kada je rezultat dovoljno dobar."
      },
      {
       "name": "Perfekcionizam",
@@ -4039,7 +4039,7 @@ const MPBank={
       "name": "Saradnički",
       "st": "Volim kad svi dobiju i uspemo zajedno.",
       "mk": "zajedno, dogovor, svi dobiju",
-      "inf": "Zajednička korist: „svi dobijamo”."
+      "inf": "Objasni kakvu korist ostvaruju svi učesnici."
      }
     ],
     "type": "bi",
@@ -4063,7 +4063,7 @@ const MPBank={
      {
       "name": "Posredno",
       "st": "Puno toga razumem iz konteksta. Ne treba sve izreći.",
-      "mk": "aluzije, „znaš već”, okolišanje",
+      "mk": "aluzije, indirektne poruke, okolišanje",
       "inf": "Obzirno, s uvodom i kontekstom."
      },
      {
@@ -4195,8 +4195,8 @@ const MPBank={
     "catName": "Semantički",
     "name": "Doživljaj sebe",
     "en": "Self-Experience",
-    "opis": "Sa čim se poistovećuješ kad kažeš „ja”.",
-    "q": "Kad kažeš „ja”, na šta prvo pomisliš?",
+    "opis": "Kako opisuješ sopstveni identitet.",
+    "q": "Kad razmišljaš o tome ko si, šta ti prvo pada na pamet?",
     "poles": [
      {
       "name": "Um",
@@ -4293,7 +4293,7 @@ const MPBank={
       "name": "Svojeglavo",
       "st": "Kad mi se nešto naredi, prvi poriv mi je otpor.",
       "mk": "neću, zašto bih, meni niko neće",
-      "inf": "Predloži, ne naređuj: „možda želiš da razmotriš”."
+      "inf": "Ponudi predlog i ostavi prostor za razmatranje."
      }
     ],
     "type": "bi",
@@ -4380,7 +4380,7 @@ const MPBank={
       "name": "Neusklađeno",
       "st": "Često radim jedno, a mislim da bi trebalo drugo.",
       "mk": "trebalo bi, ali. Deo mene",
-      "inf": "Pomozi osobi da uskladi „hoću” i „treba da”."
+      "inf": "Pomozi osobi da uskladi želje i obaveze."
      },
      {
       "name": "Usklađeno",
@@ -4423,7 +4423,7 @@ const MPBank={
       "name": "Previše",
       "st": "Osećam odgovornost i za ono što nije moje.",
       "mk": "moram ja, ako ja neću, ko će",
-      "inf": "Skini teret: „ovo nije tvoje”."
+      "inf": "Razjasni koje odgovornosti pripadaju drugima."
      }
     ],
     "type": "multi",
@@ -4499,7 +4499,7 @@ const MPBank={
       "name": "Preterano strogo",
       "st": "I za sitnice me grize savest.",
       "mk": "krivica, nije se smelo, moram ispraviti",
-      "inf": "Rastereti: „ovo je u redu”."
+      "inf": "Istakni šta je već dobro urađeno."
      }
     ],
     "type": "multi",
@@ -4617,7 +4617,7 @@ const MPBank={
      {
       "name": "U vremenu",
       "st": "Uronim u trenutak i izgubim osećaj za sat.",
-      "mk": "kasni, „zanelo me”, spontano",
+      "mk": "spontanost, kašnjenje, gubitak osećaja za vreme",
       "inf": "Podsetnici. Dogovaraj kratkoročno."
      },
      {

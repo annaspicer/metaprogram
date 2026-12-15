@@ -77,7 +77,7 @@ function go(k){modal.close();page=k;draw();scrollTo(0,0)}
 function draw(){
  document.documentElement.lang=T('hr','sr-Latn');document.documentElement.classList.toggle('dark',db.dark)
  const nav={home:'Početna',history:'Moji profili',compare:T('Usporedba','Poređenje'),book:'Katalog'}
- $('#head').innerHTML='<div class="wrap bar">'+btn('home','<img width="39" height="39" src="logo.svg" alt="">Metaprofil <span>3.0</span>','brand')+'<nav>'+Object.entries(nav).map(([k,v])=>btn(k,v,'tab '+((page==='result'?'history':page)===k?'active':''),k)).join('')+'</nav><div class="row actions">'+btn('language',db.lang.toUpperCase()+icon('down',14),'lng','globe')+ib('theme',db.dark?'sun':'moon',T('Promijeni temu','Promeni temu'))+ib('settings','settings',T('Postavke','Podešavanja'))+'</div></div>'
+ $('#head').innerHTML='<div class="wrap bar">'+btn('home','<img width="39" height="39" src="logo.svg" alt="">Metaprofil <span>3.0.2</span>','brand')+'<nav>'+Object.entries(nav).map(([k,v])=>btn(k,v,'tab '+((page==='result'?'history':page)===k?'active':''),k)).join('')+'</nav><div class="row actions">'+btn('language',db.lang.toUpperCase()+icon('down',14),'lng','globe')+ib('theme',db.dark?'sun':'moon',T('Promijeni temu','Promeni temu'))+ib('settings','settings',T('Postavke','Podešavanja'))+'</div></div>'
  root.innerHTML=({home,history:profiles,book:catalog,compare:compareView,test:question,result:resultView})[page]()
  warn()
 }
@@ -181,7 +181,7 @@ function matches(){
 }
 function detail(n){
  let m=M(n)
- pop(esc(m.name),'<p>'+esc(m.opis)+'</p><div class="notice">'+esc(m.q)+'</div>'+m.poles.map(p=>'<div class="line"><b>'+esc(p.name)+'</b><p>'+esc(p.st)+'</p><small>'+T('Jezični tragovi','Jezički tragovi')+' · '+esc(p.mk)+'</small><small>'+T('Primjer','Primer')+' · '+esc(p.inf)+'</small></div>').join('')+'<small>'+(n<=60?'Metaprofil 2.1.1 · ':'')+((m.src||sources[n])?'NLP Master, IN · str. '+(m.src||sources[n]):'')+'</small>')
+ pop(esc(m.name),'<p>'+esc(m.opis)+'</p><div class="notice">'+esc(m.q)+'</div>'+m.poles.map(p=>'<div class="line"><b>'+esc(p.name)+'</b><p>'+esc(p.st)+'</p><small>'+T('Jezični tragovi','Jezički tragovi')+' · '+esc(p.mk)+'</small><small>'+T('Primjer','Primer')+' · '+esc(p.inf)+'</small></div>').join(''))
 }
 const track=x=>'<div class="track"><i style="width:'+pct(x)+'"></i></div>'
 const measure=r=>r.old?'old'+r.mode:r.mode==='int'?'interview':r.mode==='nav'?'nav':'self'
@@ -298,7 +298,7 @@ function compareView(){
 function settings(){
  let available=false
  try{available=!!(localStorage.getItem(MPData.key)||localStorage.getItem(MPData.oldKey))}catch{}
- pop(T('Postavke','Podešavanja'),'<div class="stack"><b>Metaprofil 3.0 · '+(location.protocol==='file:'?'HTML':window.reg?.active?T('Dostupno bez mreže','Dostupno bez mreže'):T('Web verzija','Veb verzija'))+'</b>'+
+ pop(T('Postavke','Podešavanja'),'<div class="stack"><b>Metaprofil 3.0.2 · '+(location.protocol==='file:'?'HTML':window.reg?.active?T('Dostupno bez mreže','Dostupno bez mreže'):T('Web verzija','Veb verzija'))+'</b>'+
  btn('install',T('Instaliraj aplikaciju','Instaliraj aplikaciju'),'primary','download')+(window.reg?btn('update',T('Provjeri nadogradnje','Proveri ažuriranja')):'')+
  '<div class="notice">'+T('Podaci su lokalni i dostupni svima koji koriste isti profil preglednika. Brisanje podataka stranice uklanja lokalne zapise. JSON kopija sadrži i osobne bilješke. Čuvaj je na sigurnom.','Podaci su lokalni i dostupni svima koji koriste isti profil pregledača. Brisanje podataka sajta uklanja lokalne zapise. JSON kopija sadrži i lične beleške. Čuvaj je na sigurnom.')+'</div>'+
  btn('backup',T('Preuzmi sigurnosnu kopiju','Preuzmi rezervnu kopiju')+' · JSON')+btn('import',T('Uvezi podatke','Uvezi podatke')+' · 1.x / 2.x / 3.0')+(available?btn('legacy',T('Uvezi lokalnu arhivu','Uvezi lokalnu arhivu')):'')+btn('method','Bayesian–Fuzzy · Metoda','text','help')+btn('wipe',T('Izbriši sve zapise verzije 3.0','Izbriši sve zapise verzije 3.0'),'danger','trash')+'</div>')
@@ -437,7 +437,7 @@ document.addEventListener('click',async e=>{
  case 'settings':return settings()
  case 'install':
  if(promptEvent){modal.close();await promptEvent.prompt();promptEvent=null;return}
- return pop(T('Instalacija','Instalacija'),'<p>'+T('Otvori HTTPS adresu u pregledniku. U izborniku potraži „Instaliraj aplikaciju” ili „Dodaj na početni zaslon”. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon.','Otvori HTTPS adresu u pregledaču. U meniju potraži „Instaliraj aplikaciju” ili „Dodaj na početni ekran”. Na iPhone uređaju u Safariju izaberi Deli pa Dodaj na početni ekran.')+'</p><small>'+T('Samostalna HTML datoteka nema PWA instalaciju. Ako je aplikacija već instalirana, otvori je preko njezine ikone.','Samostalni HTML fajl nema PWA instalaciju. Ako je aplikacija već instalirana, otvori je preko njene ikone.')+'</small>')
+ return pop(T('Instalacija','Instalacija'),'<p>'+T('Otvori HTTPS adresu u pregledniku. U izborniku potraži Instaliraj aplikaciju ili Dodaj na početni zaslon. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon.','Otvori HTTPS adresu u pregledaču. U meniju potraži Instaliraj aplikaciju ili Dodaj na početni ekran. Na iPhone uređaju u Safariju izaberi Deli pa Dodaj na početni ekran.')+'</p><small>'+T('Samostalna HTML datoteka nema PWA instalaciju. Ako je aplikacija već instalirana, otvori je preko njezine ikone.','Samostalni HTML fajl nema PWA instalaciju. Ako je aplikacija već instalirana, otvori je preko njene ikone.')+'</small>')
  case 'update':try{let reg=await window.reg.update();modal.close();if(reg.waiting){navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});reg.waiting.postMessage('apply')}else toast(reg.installing?T('Preuzimanje je u tijeku. Provjeri ponovno.','Preuzimanje je u toku. Proveri ponovo.'):'Nema novih verzija.')}catch{modal.close();toast(T('Provjeri mrežnu vezu.','Proveri mrežnu vezu.'))}break
  case 'backup':return backup(false)
  case 'import':return $('#file').click()

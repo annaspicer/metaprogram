@@ -1,5 +1,5 @@
 {
- "name":"Metaprofil 3.0","short_name":"Metaprofil","description":"Samoprocjena i istraživanje metaprograma",
+ "name":"Metaprofil 3.0.2","short_name":"Metaprofil","description":"Samoprocjena i istraživanje metaprograma",
  "id":"./","scope":"./","start_url":"./","lang":"hr","display":"standalone","background_color":"#faf9fe","theme_color":"#7139cf",
  "icons":[{"src":"icon192.png","sizes":"192x192","type":"image/png"},{"src":"icon512.png","sizes":"512x512","type":"image/png"},{"src":"mask512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}],
  "shortcuts":[{"name":"Brza procjena","url":"./#quick"},{"name":"Moji profili","url":"./#history"}]
